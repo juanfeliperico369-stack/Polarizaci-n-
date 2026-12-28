@@ -1,0 +1,3 @@
+import fs from 'node:fs';const lee=f=>fs.readFileSync('src/'+f,'utf8');
+const [B,op]=new Function(lee('base.js').replace(/__\w+__/g,'x')+lee('epocas.js')+lee('dibujo.js')+lee('batalla.js')+';return [BatallaJuego,opcBatalla]')();
+for(const n of [4,24,44,64,84,99]){for(const [t,k,sin] of [['B',n],['BB',n+1],['B',n,1],['BB',n+1,1]]){let g=0,p=0,T=0;const N=40;for(let s=1;s<=N;s++){const j=new B({...op(t,k,s*17),largo:s%2?480:950,auto:true});if(sin)j.rescatar=()=>false;while(!j.fin&&j.t<400)j.paso(.05);if(j.fin!=='pierde')g++;if(j.fin==='parla')p++;T+=j.t}console.log(t,k,sin?'solo fuerza':'con rescate','gana',Math.round(g/N*100)+'%','parla',Math.round(p/N*100)+'%','s',Math.round(T/N))}}

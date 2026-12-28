@@ -1,0 +1,7 @@
+// Milisegundos por cuadro con la CPU cuatro veces más lenta, como un celular modesto. Meta: menos de 16 en juego, menos de 33 en portada.
+import {createRequire} from 'node:module';const pw=createRequire('/')('playwright');import path from 'node:path';
+const b=await pw.chromium.launch();const p=await b.newPage({viewport:{width:412,height:860}});await p.goto('file://'+path.resolve('dist/web/index.html'));await p.waitForTimeout(500);const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:4});
+await p.evaluate(()=>{G.vistoA={plaza:1,batalla:1,obra:1,decreto:1,mundo:1,ciudad:1};G.visto1=1});let mal=0;
+for(const [n,f,m] of [['portada','irInicio()',33],['plaza','partida(1)',16],['batalla','partida(100)',16],['obra','partida(2)',16],['decretos','partida(3)',16],['historia','jugarNivel(72)',16],['mapa','cerrarHoja();Mundo.nuevo("e2026",7);Mundo.w.yo=7;entrarMundo()',16]]){await p.evaluate(f=>{(0,eval)(f)},f);await p.waitForTimeout(500);
+  const r=await p.evaluate(n=>{const f=Bucle.f,cv=document.querySelector('canvas.lz').getContext('2d');let t=100;const T=[];for(let i=0;i<30;i++){t+=.04;if(n==='mapa'){const c=document.querySelector('.mapa');c.dispatchEvent(new WheelEvent('wheel',{deltaY:i%2?-30:30,clientX:200,clientY:400}))}const a=performance.now();f(.016,t);cv.getImageData(0,0,1,1);T.push(performance.now()-a)}T.sort((a,b)=>a-b);return[T[15],T[28]]},n);if(r[0]>m)mal++;console.log(n.padEnd(10),'mediana',r[0].toFixed(1),'alto',r[1].toFixed(1),'meta',m,r[0]>m?'REVISAR':'')}
+await b.close();process.exit(mal?1:0);

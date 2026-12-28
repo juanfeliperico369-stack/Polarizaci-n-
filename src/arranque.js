@@ -1,0 +1,8 @@
+// ---------- Arranque ----------
+(()=>{cargar();const n=(navigator.language||'es').slice(0,2);ponerIdioma(G.idioma||(LENGUAS.includes(n)?n:'en'));vestir();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!G.vistoM){G.aj.calma=true;G.vistoM=1;vestir()}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(retro())e.preventDefault()}});document.addEventListener('pointerdown',despertar,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){guardar(true);if(AC)AC.suspend()}else if(AC)AC.resume()});window.addEventListener('pagehide',()=>guardar(true));
+  if(location.hash==='#barra'){document.body.className='enbarra';if(!G.ciudad)G.ciudad=ciudadNueva(0);barra(window,document.body,()=>G.ciudad);return}
+  const va=()=>irInicio();document.fonts&&document.fonts.ready?Promise.race([document.fonts.load('900 40px Titulo'),new Promise(r=>setTimeout(r,900))]).then(va,va):va();
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&document.querySelector('link[rel=manifest]'))navigator.serviceWorker.register('sw.js').catch(()=>{})})();

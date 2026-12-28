@@ -1,0 +1,10 @@
+dist/
+node_modules/
+*.keystore
+*.jks
+*.p12
+*.pem
+.env
+.env.*
+credentials.json
+llaves/
