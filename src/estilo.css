@@ -35,7 +35,7 @@ button:active{transform:translateY(2px)}button:disabled{cursor:default}
 .logo span{-webkit-text-stroke:.07em var(--tinta);paint-order:stroke fill;position:absolute;left:0;top:0;padding:.03em .06em 0 0}
 .logo span:first-child{color:var(--a);clip-path:polygon(0 -25%,59% -25%,43% 105%,0 105%);transform:translate(-.02em,-.025em)}
 .logo span:last-child{color:var(--b);clip-path:polygon(61.5% -25%,105% -25%,105% 110%,44.5% 110%);transform:translate(.02em,.035em)}
-.logo:lang(ja),.logo:lang(zh){font-size:min(34vw,10rem);height:1em;line-height:1}.logo:lang(hi){font-size:min(18vw,8rem);height:1.3em;line-height:1.25}.logo:lang(ru){font-size:min(11.6vw,6rem)}
+.logo:lang(ja),.logo:lang(zh){font-size:min(34vw,10rem);height:1em;line-height:1}.logo:lang(hi){font-size:min(18vw,8rem);height:1.3em;line-height:1.25}.logo:lang(ru){font-size:min(11.6vw,6rem)}.logo:lang(it){font-size:min(16.4vw,8rem)}
 .lema{max-width:34ch;font-weight:600;margin-top:.5rem;text-wrap:balance}
 .menu{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:.6rem;flex:none}
 .pane{position:relative;text-align:left;background:var(--papel);color:var(--tinta);padding:0;display:flex;flex-direction:column;overflow:hidden;border:3px solid var(--papel)}
@@ -144,7 +144,7 @@ input[type=checkbox]{appearance:none;width:60px;height:34px;border:3px solid var
 .enbarra{background:#0c0a10;overflow:hidden;height:100vh}
 @media(min-width:820px){
 .inicio{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;padding:3vh 3vw;column-gap:3vw;align-content:stretch}
-.portada{margin:0;grid-column:2}.logo{font-size:min(9.7vw,20vh)}.menu{grid-column:2;grid-row:2;align-content:end}.lema{font-size:1.15rem}.logo:lang(ru){font-size:min(5.9vw,12vh)}
+.portada{margin:0;grid-column:2}.logo{font-size:min(9.7vw,20vh)}.menu{grid-column:2;grid-row:2;align-content:end}.lema{font-size:1.15rem}.logo:lang(ru){font-size:min(5.9vw,12vh)}.logo:lang(it){font-size:min(8.4vw,17.5vh)}
 .pane .vi{height:min(15vh,9rem)}.pane.silla .vi{height:min(19vh,12rem)}
 .velo{align-items:center;padding:2rem}.nivs{grid-template-columns:repeat(10,1fr)}
 .historia .vineta{flex-direction:row}.historia .zona{flex:1 1 58%;border-bottom:0;border-right:4px solid var(--tinta)}.historia .globo{flex:1 1 42%;max-height:none;align-content:center;padding:2rem}.historia .globo h2{font-size:3.2rem}.tx{font-size:1.18rem}
