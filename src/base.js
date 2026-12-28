@@ -30,14 +30,21 @@ const partidaTexto=()=>{guardar(true);return 'POL1.'+btoa(unescape(encodeURIComp
 function traerPartida(t){t=t.trim();if(!t.startsWith('POL1.'))return false;try{const g=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));if(!g||g.v!==1||!g.aj||!g.cam||!g.perfil)return false;G=fusion(NUEVO(),g);localStorage.setItem(CLAVE,JSON.stringify(G));return true}catch(e){return false}}
 
 let IDI=0;
-function ponerIdioma(c){IDI=Math.max(0,LENGUAS.indexOf(c));G.idioma=LENGUAS[IDI];document.documentElement.lang=G.idioma}
+function ponerIdioma(c){IDI=Math.max(0,LENGUAS.indexOf(c));G.idioma=LENGUAS[IDI];document.documentElement.lang=G.idioma;abrirDic()}
 /** Texto de interfaz por clave, en los nueve idiomas; {0},{1}… se reemplazan. */
 function T(k,...a){const l=TX[k];if(!l)return k;const p=l.split('|');let s=p[IDI]||p[1]||p[0];a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s}
-/** Texto de historia «español|english»: los demás idiomas leen la versión inglesa. */
-function L(s){if(!s)return '';const i=s.indexOf('|');return i<0?s:IDI===0?s.slice(0,i):s.slice(i+1)}
+/** Traducciones de la historia: src/idiomas/<xx>.txt entra aquí al compilar, y se abre solo la del idioma en uso. */
+const DICS={/*IDIOMAS*/};let DIC=null;const TRC=new Map();
+function abrirDic(){TRC.clear();DIC=null;const t=DICS[LENGUAS[IDI]];if(t){DIC=new Map();for(const l of t.split('\n')){const i=l.indexOf('\t');if(i>0)DIC.set(l.slice(0,i),l.slice(i+1))}}}
+/** Texto de historia «español|english». En otro idioma busca su traducción; si falta, sale el inglés. Con nueve partes es un país de hoy. */
+function TR(s){let r=TRC.get(s);if(r!=null)return r;const p=s.split('|');r=p.length>2?p[IDI]||p[1]:p.length<2?s:IDI===0?p[0]:(DIC&&DIC.get(claveTx(s)))||p[1];if(TRC.size>4000)TRC.clear();TRC.set(s,r);return r}
+/** Una frase armada: FR('Paz con {0}.|Peace with {0}.',nombre) guarda la plantilla y los nombres, y L la arma en el idioma de quien lee. */
+const FR=(t,...a)=>['',t,...a].join('§');
+function L(s){if(!s)return '';const q=s[0];if(q==='@')return cronDilema(s.slice(1).split('§'));if(q==='§'||q==='¶'||q==='‡'){const a=s.slice(1).split(q);return a.slice(1).reduce((t,v,i)=>t.split('{'+i+'}').join(L(v)),TR(a[0]))}return TR(s)}
+const claveTx=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)};
 const num=n=>{const a=Math.abs(n);return a>=1e9?(n/1e9).toFixed(1)+' G':a>=1e6?(n/1e6).toFixed(1)+' M':a>=1e4?(n/1e3).toFixed(a>=1e5?0:1)+' k':a>=100||Number.isInteger(n)?Math.round(n).toString():n.toFixed(1)};
 const añoT=a=>{a=Math.floor(a);return a<0?-a+' '+T('ac'):''+a};
-function leerVoz(t){if(!G.aj.lector||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=IDI===0?'es-CO':'en-US';speechSynthesis.speak(u)}
+function leerVoz(t){if(!G.aj.lector||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=IDI&&!DIC?'en-US':['es-CO','en-US','fr-FR','pt-BR','it-IT','ru-RU','ja-JP','zh-CN','hi-IN'][IDI];speechSynthesis.speak(u)}
 const vibra=p=>{if(G.aj.vibrar&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 /** Bucle de dibujo único: cada pantalla registra uno y al salir se apaga. */
 const Bucle={f:null,id:0,t:0,poner(f){this.f=f;this.t=0;if(!this.id)this.id=requestAnimationFrame(x=>this.paso(x))},quitar(){this.f=null},

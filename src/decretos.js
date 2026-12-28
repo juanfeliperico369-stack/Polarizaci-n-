@@ -4,7 +4,10 @@ const MED=['oro','pan','fe','fza'];
 const efD=e=>{const r={oro:0,pan:0,fe:0,fza:0,pol:0};for(const x of e.split(' ')){const m=x.match(/^([a-z]+)([+-]\d+)$/);if(!m)continue;const v=+m[2];if(m[1] in r)r[m[1]]+=v;else if(m[1]==='inq')r.fe-=Math.round(v*.5);else if(m[1]==='rel')r.oro+=Math.round(v*.4);else if(m[1]==='saber')r.pan+=Math.round(v*.4);else if(m[1]==='reloj')r.fza+=Math.round(v*.3)}return r};
 const mayI=s=>s.charAt(0).toUpperCase()+s.slice(1);
 /** Pone los nombres de las mitades, el lugar y la nación en un dilema. */
-function ponDilema(txt,ep,v,n,p){const fa=FAC[ep];return mayI(L(txt).split('{A}').join(L(fa[v])).split('{B}').join(L(fa[1-v])).split('{N}').join(n).split('{P}').join(p).replace(/([.?!»”] )([a-zñáéíóú])/g,(_,a,b)=>a+b.toUpperCase()))}
+function ponDilema(txt,ep,v,n,p){const fa=FAC[ep],s=L(txt).replace(/(?:(^|\s)(de|a|em|por|di|da|à) )?\{([AB])\}/gi,(_,e,q,k)=>{const x=L(fa[k==='A'?v:1-v]);return q?e+contrae(q,x):x});return mayI(s.split('{N}').join(n).split('{P}').join(p).replace(/([.?!»”] )([a-zñáéíóúà-ÿа-я])/g,(_,a,b)=>a+b.toUpperCase()))}
+/** Portugués, italiano y francés pegan la preposición al artículo: «de os» es «dos», «de les» es «des». */
+const CONTR={pt:{'de os':'dos','a os':'aos','em os':'nos','por os':'pelos'},fr:{'de les':'des','à les':'aux'},it:{'di quelli':'di quelli'}};
+function contrae(q,x){const i=x.indexOf(' '),c=(CONTR[LENGUAS[IDI]]||{})[(q+' '+x.slice(0,i)).toLowerCase()];return c?c+x.slice(i):q+' '+x}
 const DecretoJuego=(o)=>{const r=azar(o.s||1);return{m:{oro:46,pan:46,fe:46,fza:46,pol:lim(34+o.niv*.12,34,46)},n:o.cartas||Math.round(8+o.niv*.05),i:0,r,usados:new Set(),marcas:{},carga:1.35+o.niv*.004+(o.duro||0),
   saca(){const L0=DILEMAS.filter(d=>o.ep>=d[1]&&o.ep<=d[2]&&!this.usados.has(d[0]));const ped=L0.filter(d=>d[6]&&this.marcas[d[6]]);const li=ped.length?ped:L0.filter(d=>!d[6]);const d=uno(li.length?li:DILEMAS.filter(d=>!d[6]),r);this.usados.add(d[0]);this.v=r()<.5?0:1;this.lug=uno(LUGARES[o.ep],r);return this.d=d},
   aplica(k){const e=efD(this.d[5][k][1]);for(const q of MED){this.m[q]=lim(this.m[q]+(e[q]<0?e[q]*this.carga:e[q]*1.15),0,100)}this.m.pol=lim(this.m.pol+e.pol*(e.pol>0?this.carga:1),0,100);const ma=this.d[5][k][2];if(ma)this.marcas[ma]=1;if(this.d[6])delete this.marcas[this.d[6]];
