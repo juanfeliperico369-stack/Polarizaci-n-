@@ -12,7 +12,6 @@ Después del fin que te tocó en El Mundo, bajas a caminarlo. Supervivencia con 
 ## 2. Mejoras para la 1.x
 | Idea | Por qué | Esfuerzo |
 |---|---|---|
-| Gastar el oro que sobra en El Mundo: obras grandes, sobornos, deuda externa | Hoy se acumula | Medio |
 | Compartir una crónica como imagen | Es la mejor publicidad | Bajo |
 | Editor de naciones y de banderas | Cada jugador inventa su país | Medio |
 | Dos jugadores en el mismo aparato, uno por orilla | El tema lo pide | Medio |

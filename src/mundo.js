@@ -30,7 +30,7 @@ const Mundo={w:null,avisos:[],
   enemigos(a){const w=this.w,l=[];for(const k in w.gue){const [x,y]=k.split(',').map(Number);if(x===a)l.push(y);else if(y===a)l.push(x)}return l},
   contar(){const w=this.w;for(const n of w.nac){n.np=0;n.pobT=0;n.ejT=0;n.ecoT=0;n.inqT=0;n.vec=new Set()}w.p.forEach((q,i)=>{const n=w.nac[q.d];n.np++;n.pobT+=q.pob;n.ejT+=q.ej;n.ecoT+=q.eco;n.inqT+=q.inq;for(const j of VEC[i])if(w.p[j].d!==q.d)n.vec.add(w.p[j].d)});for(const m of w.mov)w.nac[m.d].ejT+=m.n;w.nac.forEach(n=>{if(n.np){n.ecoM=n.ecoT/n.np;n.inqM=n.inqT/n.np}})},
   renta(i){const w=this.w,n=w.nac[i];let b=0,e=0,s=0;for(const q of w.p)if(q.d===i){b+=Math.sqrt(q.pob)*q.eco/100*(q.c===i?1:.7)*(1-q.inq*.004);e+=q.ej;s+=q.esc}
-    const pol=1-Math.max(0,n.pol-25)*.0055,bruto=b*(.55+n.imp*.3)*(1+n.tec[1]*.07)*pol*(1+n.com.length*.03)*1.25/(1+n.np*.005),gE=e*.022*n.gE,gS=b*.2*n.gS,gP=b*.16*n.gP;return{bruto,gE,gS,gP,neto:bruto-gE-gS-gP,base:b,saber:(b*.14*n.gS*(1+n.tec[4]*.06)+s*.12+.05)*(1-n.pol*.003)}},
+    const pol=1-Math.max(0,n.pol-25)*.0055,bruto=b*(.55+n.imp*.3)*(1+n.tec[1]*.07)*(1+obra(n,0)*.08)*pol*(1+n.com.length*.03)*1.25/(1+n.np*.005),gE=e*.022*n.gE,gS=b*.2*n.gS,gP=b*.16*n.gP;return{bruto,gE,gS,gP,neto:bruto-gE-gS-gP,base:b,saber:(b*.14*n.gS*(1+n.tec[4]*.06)+s*.12+.05)*(1-n.pol*.003)*(1+obra(n,2)*.15)}},
   fuerza(i){const n=this.w.nac[i];return(1+n.tec[0]*.08)*(1+n.pol*.0035)*(.8+n.gE*.2)},
   avisa(t,o={}){this.avisos.push({t,...o});if(this.avisos.length>30)this.avisos.shift()},
   anota(t){const w=this.w;w.cron.push([Math.floor(w.a),t]);if(w.cron.length>400)w.cron.splice(20,1)},
@@ -59,12 +59,12 @@ const Mundo={w:null,avisos:[],
     if(w.sucio||w.tic%4===0){this.contar();w.sucio=false}
     // provincias
     const crec=.0012*Math.sqrt(w.paso);for(let i=0;i<NP;i++){const q=w.p[i],n=w.nac[q.d];if(n.hostil){q.pob*=.9995;continue}
-      q.pob*=1+crec*(1+n.tec[2]*.12)*(q.inq>60?-.6:1);const meta=lim(n.imp*5+Math.max(0,n.pol-30)*.62+(q.c!==q.d?20:0)-n.tec[2]*1.6-n.gS*4-(n.fe-50)*.2-q.esc*2+(n.oro<0?16:0)+(w.sed?Math.max(0,24-Math.abs(MAPA.prov[i][3]))*.8:0),0,100);q.inq+=(meta-q.inq)*.05;
+      q.pob*=1+crec*(1+n.tec[2]*.12+obra(n,1)*.15)*(q.inq>60?-.6:1);const meta=lim(n.imp*5+Math.max(0,n.pol-30)*.62+(q.c!==q.d?20:0)-n.tec[2]*1.6-n.gS*4-(n.fe-50)*.2-obra(n,1)*3-q.esc*2+(n.oro<0?16:0)+(w.sed?Math.max(0,24-Math.abs(MAPA.prov[i][3]))*.8:0),0,100);q.inq+=(meta-q.inq)*.05;
       q.eco+=(.012*(1+n.tec[1]*.25)+(q.esc*.006))*(q.eco<82?1:0)*(q.inq>55?-2:1);
       if(q.inq>72&&r()<.012&&n.np>1){if(q.c!==q.d&&r()<.7){const c=w.nac[q.c];if(c&&c!==n&&!c.hostil){const era=q.d;if(!c.viva){c.viva=true;c.oro=20;c.pol=25;c.fe=70;c.cap=i;c.np=0}q.ej=Math.max(4,Math.round(Math.sqrt(q.pob)*3));q.d=q.c;n.np--;c.np++;w.sucio=true;q.inq=20;w.gue[this.k(era,q.c)]=w.tic;if(era===w.yo)this.avisa(`${esP(i)} se levanta y se va con ${esN(c)}.|${enP(i)} rises and joins ${enN(c)}.`,{mal:true,en:i})}}else{q.ej=Math.floor(q.ej*.6);q.eco*=.95;q.inq-=18;if(q.d===w.yo)this.avisa(`Disturbios en ${esP(i)}.|Riots in ${enP(i)}.`,{mal:true,en:i})}}}
     // naciones
-    const N=w.nac.length;let sp=0,vi=0;for(let i=0;i<N;i++){const n=w.nac[i];if(!n.viva||!n.np)continue;if(n.hostil){this.hostil(i);continue}vi++;sp+=n.pol;const e=this.renta(i);n.oro+=e.neto*PASO_ORO;n.saber+=e.saber;n.leva=Math.min(40+n.pobT*.5,n.leva+Math.sqrt(n.pobT)*.09*(1+n.pol*.008)*(.6+n.gE*.4)+.05);
-      n.inf=Math.max(0,n.inf-.06);n.pol+=(35+ep*2.4+n.imp*2-n.tec[3]*2.3-n.gS*2-n.pol)*.006*(1+n.tec[3]*.12)+(n.gP?.12*n.gP:0)+(n.vaiven||0);n.vaiven=(n.vaiven||0)*.9+(r()-.485)*.09;n.pol=lim(n.pol,0,100);n.fe=lim(n.fe+(55+n.gP*9+n.gS*4-n.imp*4-n.cans*.5-n.fe)*.012,0,100);
+    const N=w.nac.length;let sp=0,vi=0;for(let i=0;i<N;i++){const n=w.nac[i];if(!n.viva||!n.np)continue;if(n.hostil){this.hostil(i);continue}vi++;sp+=n.pol;const e=this.renta(i);n.oro+=e.neto*PASO_ORO;n.saber+=e.saber;n.leva=Math.min(40+n.pobT*.5,n.leva+Math.sqrt(n.pobT)*.09*(1+n.pol*.008)*(.6+n.gE*.4)*(1+obra(n,3)*.2)+.05);
+      n.inf=Math.max(0,n.inf-.06);n.pol+=(35+ep*2.4+n.imp*2-n.tec[3]*2.3-obra(n,4)*3-n.gS*2-n.pol)*.006*(1+n.tec[3]*.12)+(n.gP?.12*n.gP:0)+(n.vaiven||0);n.vaiven=(n.vaiven||0)*.9+(r()-.485)*.09;n.pol=lim(n.pol,0,100);n.fe=lim(n.fe+(55+n.gP*9+n.gS*4-n.imp*4-n.cans*.5-n.fe)*.012,0,100);
       const eng=this.enemigos(i).length;n.cans=Math.max(0,n.cans+(eng?.16:-.25));
       if(n.oro<0){n.oro=Math.max(n.oro,-60);if(r()<.1)w.p.forEach(q=>{if(q.d===i&&q.ej>3)q.ej=Math.floor(q.ej*.94)})}
       if(n.pol>86&&n.np>=4&&r()<.05)this.partir(i);
@@ -79,10 +79,14 @@ const Mundo={w:null,avisos:[],
   efecto(e){const w=this.w,n=w.nac[w.yo],es=Math.max(.6,this.renta(w.yo).bruto/9);for(const x of e.split(' ')){const m=x.match(/^([a-z]+)([+-]\d+)$/),v=+m[2];switch(m[1]){case 'oro':n.oro+=v*es;break;case 'pan':w.p.forEach(q=>{if(q.d===w.yo)q.inq=lim(q.inq-v*.5,0,100)});break;case 'fe':n.fe=lim(n.fe+v,0,100);break;case 'fza':n.leva=Math.max(0,n.leva+v*Math.max(.3,Math.sqrt(n.pobT)*.09));break;case 'pol':n.pol=lim(n.pol+v,0,100);break;case 'saber':n.saber=Math.max(0,n.saber+v*(1+ES(w)));break;case 'inq':w.p.forEach(q=>{if(q.d===w.yo)q.inq=lim(q.inq+v,0,100)});break;case 'rel':n.vec.forEach(j=>this.rel(w.yo,j,v));break;case 'reloj':w.reloj=lim(w.reloj+v,0,100)}}},
   costoTec(b,n){return Math.round(9*Math.pow(1.55,n.tec[b])*(1+n.np*.03))},
   avanzar(i,b){const n=this.w.nac[i],c=this.costoTec(b,n);if(n.tec[b]>=9||n.tec[b]>epocaDe(this.w.a)||n.saber<c)return false;n.saber-=c;n.tec[b]++;return true},
+  /** Obras grandes: cinco, de tres pasos. Cada una cuesta más que la anterior: para eso es el oro que sobra. */
+  costoObra(i){const n=this.w.nac[i],k=(n.ob||[]).reduce((a,b)=>a+b,0);return Math.round((40+this.renta(i).bruto*14)*(1+k*.55))},
+  construir(i,j){const n=this.w.nac[i],c=this.costoObra(i);if(obra(n,j)>=3||n.oro<c)return false;n.oro-=c;n.ob=n.ob||[0,0,0,0,0];n.ob[j]++;n.fe=Math.min(100,n.fe+4);if(j===4)n.pol=Math.max(0,n.pol-5);return true},
   costo:{leva:1,fuerte:q=>18+q.fue*22,fomento:q=>Math.round(8+q.eco*.55),escuela:q=>14+q.esc*16,conciliar:q=>Math.round(5+q.inq*.25)},
   hacer(q,k){const n=this.w.nac[q.d];if(k==='leva'){const m=Math.min(5,Math.floor(n.leva));if(m<1)return 'faltaLeva';if(n.oro<m)return 'faltaOro';n.leva-=m;n.oro-=m;q.ej+=m;return null}const c=this.costo[k](q);if(n.oro<c)return 'faltaOro';if(k==='fuerte'&&q.fue>=5||k==='escuela'&&q.esc>=5||k==='fomento'&&q.eco>=95)return 'no';n.oro-=c;if(k==='fuerte')q.fue++;else if(k==='escuela')q.esc++;else if(k==='fomento')q.eco=Math.min(95,q.eco+5);else{q.inq=Math.max(0,q.inq-22);n.pol=Math.max(0,n.pol-1);if(q.inq<12&&q.c!==q.d&&azarW(this.w)<.35)q.c=q.d}return null},
   pensar(i,n,eng,ep){const w=this.w,r=()=>azarW(w);
     if(r()<.3){const b=Math.floor(r()*5);this.avanzar(i,b)}
+    if(!eng&&n.oro>90&&r()<.05&&n.oro>this.costoObra(i)*1.25)this.construir(i,n.pol>45?4:Math.floor(r()*5));
     n.imp=n.oro<0?3:2;n.gS=n.oro>40?1.4:1;n.gE=eng?1.2:1;
     const mias=[];if(n.oro>10&&r()<.6||eng){for(let j=0;j<NP;j++)if(w.p[j].d===i)mias.push(j)}
     if(mias.length){if(n.leva>=2&&(eng||n.ejT<Math.sqrt(n.pobT)*3.2+n.np*2.4)&&n.oro>4){const fr=mias.filter(j=>VEC[j].some(k=>w.p[k].d!==i&&(!eng||this.guerra(i,w.p[k].d))));const t=uno(fr.length?fr:mias,r);const m=Math.min(Math.floor(n.leva),Math.floor(n.oro*.5),eng?12:5);if(m>0){n.leva-=m;n.oro-=m;w.p[t].ej+=m}}
@@ -112,6 +116,7 @@ const azarW=w=>{w.hit=(w.hit+1)>>>0;let t=Math.imul((w.s^w.hit*2654435761)>>>0,2
 /** Los nombres guardados pueden venir en nueve idiomas (país de hoy) o en dos (Estado histórico). */
 const nomN=n=>{const p=n.n.split('|');return p.length>2?p[IDI]||p[1]:IDI===0?p[0]:p[1]??p[0]},esN=n=>n.n.split('|')[0],enN=n=>{const p=n.n.split('|');return p[1]??p[0]};
 const esP=i=>MAPA.prov[i][1].split('|')[0],enP=i=>{const p=MAPA.prov[i][1].split('|');return p[1]??p[0]};
+const obra=(n,j)=>(n.ob||[])[j]||0;
 function hsl(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>Math.round(255*(l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))))).toString(16).padStart(2,'0');return '#'+f(0)+f(8)+f(4)}
 // ---------- Los finales del mundo: seis maneras, una por partida y luego otra ----------
 Object.assign(Mundo,{

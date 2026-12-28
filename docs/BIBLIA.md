@@ -28,7 +28,7 @@ Diez épocas de diez niveles: 20 de decretos, 20 de obra, 30 de plaza (10 de gan
 | **Batalla** | Tres filas, cuatro tropas por época, avanzar o cubrirse | Rescatar heridos de los dos lados permite parlamentar y ganar sin más muertos |
 
 ### El Mundo
-914 provincias reales de 183 países y nueve momentos: 117, 1279, 1530, 1819, 1914, 1936, 1962, 2026 y 2077. Se escoge cualquier nación. Hay provincias, tropas, fomento, escuelas, fuertes, impuestos, discursos, diplomacia, comercio, alianzas, cinco ramas de avances, 40 dilemas y una crónica. La **sesión** de discurso da fuerza y sube la polarización; un país muy polarizado se parte y nace otro en el mapa. El **reloj del fin** corre para todos y trae uno de **seis fines del mundo**: la peste, el Anunciado, la Grande, la sed, los Quietos o la visita. Se puede terminar por conquista, por concordia, por unión o por caída, y seguir jugando.
+914 provincias reales de 183 países y nueve momentos: 117, 1279, 1530, 1819, 1914, 1936, 1962, 2026 y 2077. Se escoge cualquier nación. Hay provincias, tropas, fomento, escuelas, fuertes, impuestos, discursos, diplomacia, comercio, alianzas, cinco ramas de avances, cinco **obras grandes** de tres pasos (camino, hospital, libros, fuertes y memoria), 40 dilemas y una crónica. La **sesión** de discurso da fuerza y sube la polarización; un país muy polarizado se parte y nace otro en el mapa. El **reloj del fin** corre para todos y trae uno de **seis fines del mundo**: la peste, el Anunciado, la Grande, la sed, los Quietos o la visita. Se puede terminar por conquista, por concordia, por unión o por caída, y seguir jugando.
 
 Los momentos históricos son una simplificación: las fronteras de hoy se agrupan para parecerse a las de cada época.
 
@@ -50,6 +50,5 @@ Se empieza de cero y se termina con todo. Diez rangos, 25 logros, sellos que se 
 6. Español de Colombia, primero.
 
 ## 6. Pendiente conocido
-- En El Mundo sobra oro si el jugador no gasta.
 - Faltan países muy pequeños (Singapur, Baréin): sus provincias no se verían.
 - La historia está solo en español e inglés; en los otros siete idiomas de la interfaz sale en inglés.

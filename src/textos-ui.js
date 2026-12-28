@@ -156,6 +156,7 @@ exilio:'Empezar en otra nación|Start again in another nation|Recommencer dans u
 sinDisco:'Este navegador no deja guardar. Copia tu partida antes de salir.|This browser blocks saving. Copy your save before leaving.|Ce navigateur bloque la sauvegarde. Copie ta partie avant de partir.|Este navegador não deixa salvar. Copie sua partida antes de sair.|Questo browser non permette di salvare. Copia la partita prima di uscire.|Браузер не даёт сохранять. Скопируй сохранение.|このブラウザでは保存できません。コピーしてください。|此浏览器无法保存，请先复制存档。|यह ब्राउज़र सेव नहीं करने देता। पहले कॉपी करें।',
 restaurar:'Restaurar compras|Restore purchases|Restaurer les achats|Restaurar compras|Ripristina acquisti|Восстановить покупки|購入を復元|恢复购买|ख़रीद बहाल करें',
 privacidad:'Privacidad de los anuncios|Ad privacy|Confidentialité des publicités|Privacidade dos anúncios|Privacy degli annunci|Конфиденциальность рекламы|広告のプライバシー|广告隐私|विज्ञापन गोपनीयता',
+obrasG:'Obras grandes|Great works|Grands travaux|Grandes obras|Grandi opere|Большие стройки|大事業|大工程|बड़े निर्माण',
 consejo:'El consejo construye solo|The council builds on its own|Le conseil construit seul|O conselho constrói sozinho|Il consiglio costruisce da solo|Совет строит сам|議会が自動で建てる|议会自动建设|परिषद ख़ुद निर्माण करे',
 pasarEpoca:'Pasar a: {0}|Move on to: {0}|Passer à : {0}|Passar para: {0}|Passa a: {0}|Перейти: {0}|次へ：{0}|进入：{0}|आगे बढ़ें: {0}',
 otraVuelta:'Otra vuelta desde la piedra|Again, from the stone|Encore, depuis la pierre|Outra volta desde a pedra|Ancora, dalla pietra|Снова, от камня|石からもう一度|从石头重新开始|पत्थर से फिर एक बार',

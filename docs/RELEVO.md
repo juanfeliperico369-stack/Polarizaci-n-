@@ -18,7 +18,7 @@
 >
 > **Al terminar:** estados en `PLAN-VIVO.md` y `PEDIDOS.md`, una línea en `BITACORA.md`, `node tools/historia.mjs` si tocaste la historia, y este relevo al día.
 
-## Estado: 1.0.0, 28‑dic‑2026
+## Estado: 1.1.0, 28‑dic‑2026
 **Funciona y se comprobó en Chromium:** las 24 pantallas en celular y computador, sin errores, en español (web), hindi (tienda), ruso (computador) y japonés; las nueve partidas de El Mundo durante 120 turnos; guardar y seguir; la pantalla de anuncio; el modo barra en el navegador; hasta 17 ms por cuadro con el procesador frenado cuatro veces.
 
 **Se armó, pero nadie lo ha abierto en un aparato real:** la APK y los programas de Windows, Mac y Linux.

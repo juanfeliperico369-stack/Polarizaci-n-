@@ -1,11 +1,11 @@
-# Reporte de estado · 28‑dic‑2026 · versión 1.0.0
+# Reporte de estado · 28‑dic‑2026 · versión 1.1.0
 
 **En una frase:** el juego está completo y estable en el navegador; falta que lo juegue gente y probarlo en aparatos reales.
 
 | Parte | Estado |
 |---|---|
 | Campaña, seis finales | ✅ |
-| El Mundo, nueve escenarios, seis fines | ✅ · sobra oro si no se gasta |
+| El Mundo, nueve escenarios, seis fines | ✅ · con obras grandes desde la 1.1.0 |
 | La Capital y modo barra | ✅ en Chromium · ⏳ Windows real |
 | Interfaz en nueve idiomas | ✅ · ⏳ revisión de nativos |
 | Historia | ✅ español e inglés · ⏳ otros siete |
