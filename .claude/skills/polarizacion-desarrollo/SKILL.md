@@ -1,0 +1,23 @@
+---
+name: polarizacion-desarrollo
+description: Trabajar en Polarización (repositorio Polarizaci-n-), juego de historia, política y estrategia en un solo HTML. Úsala para tocar su código, su historia, sus idiomas, El Mundo, La Capital y el modo barra, o para armar la web, la APK y los programas de escritorio.
+---
+# Polarización: desarrollo
+
+1. Lee `docs/RELEVO.md` (estado, mapa del código, trampas) y `docs/BIBLIA.md` § 5 (reglas que no se rompen).
+2. Edita `src/`. Nunca `dist/`, `src/mapa.js`, `docs/HISTORIA*.md` ni `docs/negocio/SIMULACION.md`: se generan.
+3. Comprueba: `npm run construir && npm run prueba`. Si tocaste pantallas: `node pruebas/recorrido.mjs web`, y una vez con `ru` (el idioma más largo). Si tocaste dibujo: `node pruebas/rendimiento.mjs`.
+
+## Cómo se hace cada cosa
+- **Un texto de interfaz:** `src/textos-ui.js`, los nueve idiomas en su orden, y se usa con `T('clave')`.
+- **Un nivel:** `[tipo, título, voz, texto, [[opción, resultado, rasgos, marca]], {marca: eco}]` en `historia-1.js` o `historia-2.js`; todo `español|inglés`. Rasgos: u d p f v m, con número. Sin comillas simples dentro del texto.
+- **Un objeto del Taller:** `src/taller.js`; siempre ganable jugando, y su código en `Tienda.java` como `tipo_id`.
+- **Un escenario:** `src/mundo-datos.js`: `ID:Nombre|Name:PAÍSES`, con `v` `^` `<` `>` para cortar por latitud o longitud.
+- **Animación:** siempre por tiempo (`dt`), nunca por cuadro, y con `Bucle`. Lo quieto se dibuja una vez.
+- **Un canal nuevo:** `CANAL` en `tools/build.mjs`.
+
+## Tono
+La Silla habla corto y seco, en segunda persona. Humor sin burlarse de los muertos. Ninguna persona viva, partido ni marca. Nunca decirle al jugador qué pensar: mostrarle lo que costó.
+
+## Empaquetar
+`node tools/sitio.mjs` · `bash tools/apk.sh web` · `bash tools/aab.sh` · `bash tools/escritorio.sh [pago]` · `node tools/todo.mjs`. Las llaves nunca van en el repositorio.

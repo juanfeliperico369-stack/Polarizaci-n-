@@ -1,0 +1,28 @@
+# Plan vivo · Polarización
+
+> El plan cambia: se puede volver a una fase cuando haga falta. Estados: ✅ Completado · 🔄 En proceso · ⏳ Pendiente · ❌ No completado · 👤 Del autor.
+
+## Dónde vamos
+Versión **1.0.0** (28‑dic‑2026): el juego está completo y se puede jugar de principio a fin. Falta que el autor lo juegue y probarlo en aparatos de verdad.
+
+## Las diez fases
+| # | Fase | Qué cubre | Estado |
+|---|---|---|---|
+| 1 | Investigación | Juegos parecidos, polarización, mercado, nombre, derechos | ✅ `INVESTIGACION.md`; la búsqueda formal de marca, 👤 |
+| 2 | Desarrollo principal | Los cuatro juegos, la campaña de 100 niveles, El Mundo, La Capital | ✅ |
+| 3 | Accesibilidad e inclusión | Teclado, lector, contraste, tamaño, tres paletas, menos movimiento, zurdos | ✅ hecho · ⏳ revisión con personas que usan lector de pantalla |
+| 4 | Segundo desarrollo | Estabilizar: guardado, equilibrio, mapa, capitales reales | ✅ |
+| 5 | Errores | Recorrido automático de todas las pantallas en celular y computador | ✅ sin errores · 👤 lo que encuentre el autor jugando |
+| 6 | Tercer desarrollo | Instaladores, tiendas, página, historia en los siete idiomas que faltan | 🔄 |
+| 7 | Detalles | Sonidos, huevos de pascua, textos, animaciones finas | ⏳ con lo que diga el autor |
+| 8 | Optimización | Hasta 17 ms por cuadro con el procesador frenado cuatro veces | ✅ en Chromium · ⏳ en teléfonos modestos |
+| 9 | Reimaginar | Rediseñar lo que aburra o no se entienda después de las primeras partidas reales | ⏳ |
+| 10 | Estabilización total | Auditoría con `PROMPT-AUDITORIA.md`, corregir, volver a estabilizar y pasar al repositorio privado | ⏳ |
+
+## Lo que sigue, en orden
+1. 👤 Jugar niveles 1 a 10 y media hora de El Mundo; decir qué aburre, qué sobra y qué no se entiende.
+2. ⏳ Probar en un Android modesto, un iPhone, un Windows (con el modo barra) y un Mac.
+3. ⏳ Traducir la historia a fr, pt, it, ru, ja, zh y hi. Hoy la interfaz está en nueve idiomas y la historia en dos.
+4. ⏳ Revisión de los idiomas por hablantes nativos.
+5. 👤 Búsqueda de marca, cuentas de tienda y enlace de donación (`PREGUNTAS.md`).
+6. ⏳ Prueba cerrada en Google Play y salida escalonada (`LANZAMIENTO.md`).

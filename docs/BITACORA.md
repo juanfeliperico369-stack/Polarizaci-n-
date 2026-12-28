@@ -1,0 +1,3 @@
+# Bitácora
+
+- **28‑dic‑2026 · 1.0.0:** nace el juego. Cuatro juegos, campaña de cien niveles, El Mundo (914 provincias), La Capital con modo barra, Taller, Cuaderno; página oficial, APK de prueba, programas de escritorio y documentos. Se corrigieron 502 provincias con el nombre corrido y las capitales, que quedaban en la provincia más rica.
