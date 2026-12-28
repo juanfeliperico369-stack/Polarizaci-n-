@@ -18,8 +18,8 @@
 >
 > **Al terminar:** estados en `PLAN-VIVO.md` y `PEDIDOS.md`, una línea en `BITACORA.md`, `node tools/historia.mjs` si tocaste la historia, y este relevo al día.
 
-## Estado: 1.1.0, 28‑dic‑2026
-**Funciona y se comprobó en Chromium:** las 24 pantallas en celular y computador, sin errores, en español (web), hindi (tienda), ruso (computador) y japonés; las nueve partidas de El Mundo durante 120 turnos; guardar y seguir; la pantalla de anuncio; el modo barra en el navegador; hasta 17 ms por cuadro con el procesador frenado cuatro veces.
+## Estado: 1.2.0, 28‑dic‑2026
+**Funciona y se comprobó en Chromium:** las 24 pantallas en celular y computador, sin errores, en los nueve idiomas (con la historia traducida, sin frases sin traducir y sin textos que se salgan); las nueve partidas de El Mundo durante 120 turnos; guardar y seguir; la pantalla de anuncio; el modo barra en el navegador; hasta 17 ms por cuadro con el procesador frenado cuatro veces.
 
 **Se armó, pero nadie lo ha abierto en un aparato real:** la APK y los programas de Windows, Mac y Linux.
 
@@ -30,6 +30,7 @@
 |---|---|
 | `src/base.js` | Utilidades, guardado, idiomas (`T` para la interfaz, `L` para la historia) |
 | `src/textos-ui.js` | Interfaz en nueve idiomas, separados por `\|`: es, en, fr, pt, it, ru, ja, zh, hi |
+| `src/idiomas/<xx>.txt` | La historia en los otros siete idiomas: una línea por texto, `huella<TAB>traducción`. La huella sale del original `español\|inglés` |
 | `src/epocas.js` | Las diez épocas, voces y cuaderno |
 | `src/historia-1.js`, `historia-2.js` | Los cien niveles y los seis finales |
 | `src/dilemas.js` | Los 40 dilemas de El Mundo |
@@ -45,6 +46,9 @@
 **Puentes:** Android usa `PolNativo` (`anuncio`, `comprar`, `restaurar`, `preparar`, `privacidad`) y le contesta a `PolTrasAnuncio`, `PolTienda`, `PolAtras` y `PolBordes`. El escritorio usa `polBarra`; la página con `#barra` es la tira.
 
 ## Trampas ya pagadas
+- **Si cambias un texto de la historia, cambia su huella y sus siete traducciones dejan de usarse** (sale en inglés). `node tools/idiomas.mjs` avisa y `node tools/idiomas.mjs fr` lista lo que falta con su huella nueva.
+- Las frases armadas con nombres van con `FR('es {0}|en {0}', [datos])`, nunca pegando pedazos: cada idioma las ordena distinto. En los dilemas, `{A}`, `{B}`, `{N}` y `{P}` van sin declinar: en ruso e hindi la frase se arma para que el nombre quede en nominativo.
+- «Polarizzazione» también tiene su propio tamaño de título, como el ruso.
 - `topojson.filter` borra geometrías: nunca emparejar por posición, siempre por `id`.
 - `append(null)` escribía «null»; está arreglado en `base.js`.
 - El mapa se dibuja una vez en una lámina y se reutiliza. Si algo no se refresca, mira `firmaD`.

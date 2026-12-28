@@ -51,4 +51,4 @@ Se empieza de cero y se termina con todo. Diez rangos, 25 logros, sellos que se 
 
 ## 6. Pendiente conocido
 - Faltan países muy pequeños (Singapur, Baréin): sus provincias no se verían.
-- La historia está solo en español e inglés; en los otros siete idiomas de la interfaz sale en inglés.
+- La historia está en los nueve idiomas, pero ningún hablante nativo la ha revisado.

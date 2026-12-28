@@ -13,7 +13,7 @@ Versión **1.1.0** (28‑dic‑2026): el juego está completo y se puede jugar d
 | 3 | Accesibilidad e inclusión | Teclado, lector, contraste, tamaño, tres paletas, menos movimiento, zurdos | ✅ hecho · ⏳ revisión con personas que usan lector de pantalla |
 | 4 | Segundo desarrollo | Estabilizar: guardado, equilibrio, mapa, capitales reales | ✅ |
 | 5 | Errores | Recorrido automático de todas las pantallas en celular y computador | ✅ sin errores · 👤 lo que encuentre el autor jugando |
-| 6 | Tercer desarrollo | Instaladores, tiendas, página, historia en los siete idiomas que faltan | 🔄 |
+| 6 | Tercer desarrollo | Instaladores, tiendas, página, historia en los nueve idiomas | ✅ · 👤 ⏳ tiendas |
 | 7 | Detalles | Sonidos, huevos de pascua, textos, animaciones finas | ⏳ con lo que diga el autor |
 | 8 | Optimización | Hasta 17 ms por cuadro con el procesador frenado cuatro veces | ✅ en Chromium · ⏳ en teléfonos modestos |
 | 9 | Reimaginar | Rediseñar lo que aburra o no se entienda después de las primeras partidas reales | ⏳ |
@@ -23,7 +23,7 @@ Versión **1.1.0** (28‑dic‑2026): el juego está completo y se puede jugar d
 1. ✅ Que el oro sirva hasta el final en El Mundo: obras grandes (1.1.0).
 2. 👤 Jugar niveles 1 a 10 y media hora de El Mundo; decir qué aburre, qué sobra y qué no se entiende.
 3. ⏳ Probar en un Android modesto, un iPhone, un Windows (con el modo barra) y un Mac.
-4. ⏳ Traducir la historia a fr, pt, it, ru, ja, zh y hi. Hoy la interfaz está en nueve idiomas y la historia en dos.
+4. ✅ Traducir la historia a fr, pt, it, ru, ja, zh y hi (1.2.0): 1.386 textos por idioma, en `src/idiomas/`.
 5. ⏳ Revisión de los idiomas por hablantes nativos.
 6. 👤 Búsqueda de marca, cuentas de tienda y enlace de donación (`PREGUNTAS.md`).
 7. ⏳ Prueba cerrada en Google Play y salida escalonada (`LANZAMIENTO.md`).

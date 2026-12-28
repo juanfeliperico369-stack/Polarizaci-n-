@@ -6,10 +6,11 @@ description: Trabajar en Polarización (repositorio Polarizaci-n-), juego de his
 
 1. Lee `docs/RELEVO.md` (estado, mapa del código, trampas) y `docs/BIBLIA.md` § 5 (reglas que no se rompen).
 2. Edita `src/`. Nunca `dist/`, `src/mapa.js`, `docs/HISTORIA*.md` ni `docs/negocio/SIMULACION.md`: se generan.
-3. Comprueba: `npm run construir && npm run prueba`. Si tocaste pantallas: `node pruebas/recorrido.mjs web`, y una vez con `ru` (el idioma más largo). Si tocaste dibujo: `node pruebas/rendimiento.mjs`.
+3. Comprueba: `npm run construir && npm run prueba`. Si tocaste pantallas: `node pruebas/recorrido.mjs web`, y una vez con `ru` (el idioma más largo): `node pruebas/recorrido.mjs web '' ru`. Si tocaste dibujo: `node pruebas/rendimiento.mjs`.
 
 ## Cómo se hace cada cosa
 - **Un texto de interfaz:** `src/textos-ui.js`, los nueve idiomas en su orden, y se usa con `T('clave')`.
+- **Un texto de historia en otro idioma:** `src/idiomas/<xx>.txt`, `huella<TAB>traducción`. Si cambias el original, `node tools/idiomas.mjs xx` lista lo que falta con su huella nueva; escribe esas líneas y borra las viejas. Las frases con nombres, con `FR('es {0}|en {0}', [datos])`.
 - **Un nivel:** `[tipo, título, voz, texto, [[opción, resultado, rasgos, marca]], {marca: eco}]` en `historia-1.js` o `historia-2.js`; todo `español|inglés`. Rasgos: u d p f v m, con número. Sin comillas simples dentro del texto.
 - **Un objeto del Taller:** `src/taller.js`; siempre ganable jugando, y su código en `Tienda.java` como `tipo_id`.
 - **Un escenario:** `src/mundo-datos.js`: `ID:Nombre|Name:PAÍSES`, con `v` `^` `<` `>` para cortar por latitud o longitud.
