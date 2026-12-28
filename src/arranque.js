@@ -1,5 +1,6 @@
 // ---------- Arranque ----------
-(()=>{cargar();const n=(navigator.language||'es').slice(0,2);ponerIdioma(G.idioma||(LENGUAS.includes(n)?n:'en'));vestir();
+window.PolBordes=(t,r,b,l)=>{const s=document.documentElement.style;s.setProperty('--st',t+'px');s.setProperty('--sr',r+'px');s.setProperty('--sb',b+'px');s.setProperty('--sl',l+'px')};
+(()=>{cargar();if(CANAL==='tienda'&&window.PolNativo&&PolNativo.preparar&&!G.perfil.todo)PolNativo.preparar();const n=(navigator.language||'es').slice(0,2);ponerIdioma(G.idioma||(LENGUAS.includes(n)?n:'en'));vestir();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches&&!G.vistoM){G.aj.calma=true;G.vistoM=1;vestir()}
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(retro())e.preventDefault()}});document.addEventListener('pointerdown',despertar,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){guardar(true);if(AC)AC.suspend()}else if(AC)AC.resume()});window.addEventListener('pagehide',()=>guardar(true));

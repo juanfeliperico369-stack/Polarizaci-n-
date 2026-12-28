@@ -34,10 +34,12 @@ const RANGOS=['Alguien cansado|Someone tired','Vecino|Neighbour','Cuidador de la
 const rango=()=>Math.min(9,Math.floor(Math.sqrt(G.perfil.xp/110)));
 function ganarXP(n){const a=rango();G.perfil.xp+=n;if(rango()>a)brindis('▲ '+L(RANGOS[rango()]),'logro')}
 /** Anuncio: uno por nivel, solo en el canal de tienda y sin haber comprado. La app pone el suyo por el puente nativo; si no hay, sale una hoja del cuaderno. */
-function anuncio(sigue){if(ABIERTO())return sigue();const N=window.PolNativo;if(N&&N.anuncio){let ya=false;window.PolTrasAnuncio=()=>{if(ya)return;ya=true;despertar();sigue()};try{N.anuncio();setTimeout(()=>window.PolTrasAnuncio(),60000);return}catch(e){}}
+function anuncio(sigue){if(ABIERTO())return sigue();const N=window.PolNativo;if(N&&N.anuncio){let ya=false;window.PolTrasAnuncio=()=>{if(ya)return;ya=true;despertar();sigue()};try{if(N.anuncio()){setTimeout(()=>window.PolTrasAnuncio(),60000);return}ya=true}catch(e){}}
   const f=uno(CUADERNO.flat()),b=el('button.gran',{disabled:true,onclick:()=>{o.remove();sigue()}},'3');const o=el('div.velo',{},el('div.hoja.aviso',{},el('small.cu',{},T('anuncio')),el('p.hecho',{},L(f)),b));document.body.append(o);let s=3;const i=setInterval(()=>{s--;if(s>0)b.textContent=s;else{clearInterval(i);b.disabled=false;b.textContent=T('continuar');b.focus()}},1000)}
 /** Compra: la responde la tienda por el puente nativo. Aquí no hay precios escondidos ni datos de pago. */
-window.PolCompra=id=>{if(id==='todo')G.perfil.todo=true;else if(id&&id.includes(':'))G.perfil.mios[id]=1;guardar(true);vestir();sfx('gana');if($('.taller'))irTaller()};
+const PRECIO={todo:'US$ 5'};
+window.PolTienda={precios(p){Object.assign(PRECIO,p);if($('.taller'))irTaller()},entregar(id){if(id==='todo')G.perfil.todo=true;else if(/^donar_/.test(id))brindis('♥ '+T('donar'),'logro');else if(/^(tinta|silla|bandera|marco)_/.test(id))G.perfil.mios[id.replace('_',':')]=1;else return false;guardar(true);vestir();if($('.taller'))irTaller();return true},
+  vigentes(l){if(G.perfil.todo&&!l.includes('todo')){/* un reembolso retira la compra, nunca lo ganado jugando */G.perfil.todo=false;guardar(true)}},aviso(q){brindis({error:'×',pendiente:'…',restaurado:'✓',nada:'—'}[q]||q)}};
 const hayTienda=()=>!!(window.PolNativo&&window.PolNativo.comprar);
 const DONAR='__DONAR__';
 let tallerK='tinta';
@@ -48,10 +50,10 @@ function irTaller(){const c=pantalla('taller',T('taller'));const pinta=()=>{cons
       else if(tallerK==='bandera')banderaDib(g,0,0,240,150,BAND.indexOf(o[0]),polo(0),polo(1));else{g.fillStyle=EPOCAS[7].cielo[1];g.fillRect(0,0,240,150);g.fillStyle=trama(g,EPOCAS[7].cielo[0],9,3);g.fillRect(0,0,240,150)}
       l.append(el('div.pieza'+(pu?'.puesta':'')+(tallerK==='marco'?'.m-'+o[0]:''),{},el('div.vi',{},cv),el('b',{},L(o[1])),
         mio?el('button.acc',{'aria-pressed':pu,onclick:()=>{G.perfil.puesto[tallerK]=o[0];if(tallerK==='silla')G.perfil.sillaFija=!pu;guardar();vestir();sfx('toque');pinta()}},T(pu?'puesto':'usar')):
-        el('div.compra',{},el('button.acc'+(G.perfil.sellos<o[2]?'.no':''),{onclick:()=>{if(G.perfil.sellos<o[2]){sfx('no');return}G.perfil.sellos-=o[2];G.perfil.mios[tallerK+':'+o[0]]=1;guardar();sfx('gana');pinta()}},'✦ '+o[2]),hayTienda()?el('button.acc',{onclick:()=>PolNativo.comprar(tallerK+':'+o[0])},'US$ 0,99'):null,o[3]?el('small',{},T('seGana',condT(o[3]))):null)))}
+        el('div.compra',{},el('button.acc'+(G.perfil.sellos<o[2]?'.no':''),{onclick:()=>{if(G.perfil.sellos<o[2]){sfx('no');return}G.perfil.sellos-=o[2];G.perfil.mios[tallerK+':'+o[0]]=1;guardar();sfx('gana');pinta()}},'✦ '+o[2]),hayTienda()?el('button.acc',{onclick:()=>PolNativo.comprar(tallerK+'_'+o[0])},PRECIO[tallerK+'_'+o[0]]||'US$ 0,99'):null,o[3]?el('small',{},T('seGana',condT(o[3]))):null)))}
     c.replaceChildren(el('div.fila',{},el('span.sello',{},'✦ '+G.perfil.sellos+' '+T('sellos')),el('span.sello',{},L(RANGOS[rango()])+' · '+G.perfil.xp)),
       el('div.pest',{role:'tablist'},...[['tinta','tintas'],['silla','sillas'],['bandera','banderas'],['marco','marcos'],['logro','logros']].map(([k,t])=>el('button',{role:'tab','aria-selected':k===tallerK,onclick:()=>{tallerK=k;sfx('toque');k==='logro'?pintaL():pinta()}},T(t)))),l,pagos())};
   const pintaL=()=>{pintaBase(el('div.logros',{},...Object.entries(LOGROS).map(([k,t])=>el('p'+(G.perfil.logros[k]?'.ya':''),{},(G.perfil.logros[k]?'✦ ':'· '),L(t)))))};
   const pintaB0=()=>{const k=tallerK;tallerK='tinta';pinta();tallerK=k};const pintaBase=n=>{pintaB0();c.querySelector('.rejilla').replaceWith(n);c.querySelectorAll('.pest button').forEach((b,i)=>b.setAttribute('aria-selected',i===4))};
   tallerK==='logro'?pintaL():pinta()}
-function pagos(){const h=[];if(CANAL==='tienda'&&!G.perfil.todo&&hayTienda())h.push(el('div.pago',{},el('h3',{},T('todoAbierto')),el('p',{},T('todoAbiertoD')),el('button.gran',{onclick:()=>PolNativo.comprar('todo')},'US$ 5')));if(/^https:/.test(DONAR)&&CANAL!=='premium')h.push(el('a.gran',{href:DONAR,target:'_blank',rel:'noopener'},T('donar')));return h}
+function pagos(){const h=[];if(CANAL==='tienda'&&!G.perfil.todo&&hayTienda())h.push(el('div.pago',{},el('h3',{},T('todoAbierto')),el('p',{},T('todoAbiertoD')),el('button.gran',{onclick:()=>PolNativo.comprar('todo')},PRECIO.todo),PolNativo.restaurar?el('button.chip',{onclick:()=>PolNativo.restaurar()},T('restaurar')):null));if(/^https:/.test(DONAR)&&CANAL!=='premium')h.push(el('a.gran',{href:DONAR,target:'_blank',rel:'noopener'},T('donar')));return h}

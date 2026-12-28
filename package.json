@@ -8,6 +8,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "construir": "node tools/build.mjs",
-    "prueba": "node pruebas/textos.mjs && node pruebas/historia.mjs && node pruebas/dilemas.mjs && node pruebas/plaza.mjs && node pruebas/decretos.mjs && node pruebas/batalla.mjs && node pruebas/mundo.mjs 120"
+    "prueba": "node pruebas/textos.mjs && node pruebas/mapa.mjs && node pruebas/historia.mjs && node pruebas/dilemas.mjs && node pruebas/plaza.mjs && node pruebas/decretos.mjs && node pruebas/batalla.mjs && node pruebas/mundo.mjs 120"
   }
 }

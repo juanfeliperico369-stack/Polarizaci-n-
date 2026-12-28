@@ -16,7 +16,7 @@ const Geo={listo:false,
 };
 const colorProv=(w,i,capa)=>{const q=w.p[i],n=w.nac[q.d];if(q.q===1)return mezcla(n.c,'#1a1410',.6);if(q.q===2)return '#2b2a2e';if(capa){const p=n.pol;return p<50?mezcla('#efe9dc',polo(1),lim(1-p/50,0,1)):mezcla('#efe9dc',polo(0),lim((p-50)/50,0,1))}return q.inq>55?mezcla(n.c,'#241512',.28):n.c};
 function pantallaMundo(caja,o={}){
-  Geo.abrir();const w=Mundo.w,E=()=>EPOCAS[epocaDe(w.a)];let sel=w.yo>=0?w.nac[w.yo].cap:-1,vel=0,ac=0,modo=null,capa=false,globo=false,fr=null,sucio=true,parp=0,ocup=false,cuanto=1,ref=0,firma='';
+  Geo.abrir();const w=Mundo.w,E=()=>EPOCAS[epocaDe(w.a)];let sel=w.yo>=0?w.nac[w.yo].cap:-1,vel=0,ac=0,modo=null,capa=false,globo=false,fr=null,sucio=true,ocup=false,cuanto=1,ref=0;
   const cv=el('canvas.lz.mapa',{tabindex:0,role:'application','aria-label':T('mapa')}),arriba=el('div.mtop'),panel=el('div.mpanel'),lateral=el('div.mlado'),diario=el('div.diario',{'aria-live':'polite'});
   caja.append(el('div.zona.mundo',{},cv,arriba,lateral,diario,panel));const Z=lienzo(cv);const V={x:0,y:0,k:1},Gl={lon:0,lat:10,r:1};
   const centrar=(i,k)=>{const p=MAPA.prov[i];V.x=p[2];V.y=MY(p[3]);V.k=k||Math.max(V.k,Z.w/70);Gl.lon=p[2];Gl.lat=p[3];sucio=true};
@@ -29,7 +29,7 @@ function pantallaMundo(caja,o={}){
   cv.onpointermove=e=>{const a=dedos.get(e.pointerId);if(!a)return;const dx=e.clientX-a[0],dy=e.clientY-a[1];if(dedos.size===1){mov+=Math.abs(dx)+Math.abs(dy);if(mov>7){if(globo){const s=70/(Math.min(Z.w,Z.h)*.46*Gl.r);Gl.lon-=dx*s;Gl.lat=lim(Gl.lat+dy*s,-80,80);if(Gl.lon>180)Gl.lon-=360;if(Gl.lon<-180)Gl.lon+=360}else{V.x-=dx/V.k;V.y-=dy/V.k}sucio=true}}
     dedos.set(e.pointerId,[e.clientX,e.clientY]);if(dedos.size===2){mov=99;const [p,q]=[...dedos.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d0){zoom(d/d0,(p[0]+q[0])/2,(p[1]+q[1])/2)}d0=d}};
   const zoom=(f,x,y)=>{if(globo){Gl.r=lim(Gl.r*f,.8,5);sucio=true;return}const b=cv.getBoundingClientRect();x-=b.left;y-=b.top;const X=(x-Z.w/2)/V.k+V.x,Y=(y-Z.h/2)/V.k+V.y;V.k=lim(V.k*f,kmin()*.98,70);V.x=X-(x-Z.w/2)/V.k;V.y=Y-(y-Z.h/2)/V.k;sucio=true};
-  cv.onpointerup=cv.onpointercancel=e=>{dedos.delete(e.pointerId);d0=0;if(e.type==='pointerup'&&mov<=7){const b=cv.getBoundingClientRect(),l=aLL(e.clientX-b.left,e.clientY-b.top);if(l)tocar(Geo.prov(l[0],l[1]))}};
+  cv.onpointerup=cv.onpointercancel=e=>{dedos.delete(e.pointerId);d0=0;if(globo)sucio=true;if(e.type==='pointerup'&&mov<=7){const b=cv.getBoundingClientRect(),l=aLL(e.clientX-b.left,e.clientY-b.top);if(l)tocar(Geo.prov(l[0],l[1]))}};
   cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0014),e.clientX,e.clientY)},{passive:false});
   cv.onkeydown=e=>{const k=e.key;const d=40/V.k;if(k==='ArrowLeft'){V.x-=d;Gl.lon-=8}else if(k==='ArrowRight'){V.x+=d;Gl.lon+=8}else if(k==='ArrowUp'){V.y-=d;Gl.lat=Math.min(80,Gl.lat+6)}else if(k==='ArrowDown'){V.y+=d;Gl.lat=Math.max(-80,Gl.lat-6)}else if(k==='+'||k==='=')zoom(1.25,innerWidth/2,innerHeight/2);else if(k==='-')zoom(.8,innerWidth/2,innerHeight/2);else if(k===' ')ponVel(vel?0:1);else if(k>='1'&&k<='3')ponVel(+k);else if(k==='Tab'||k==='n'){const l=[];w.p.forEach((q,i)=>q.d===w.yo&&l.push(i));if(!l.length)return;tocar(l[(l.indexOf(sel)+1)%l.length]);centrar(sel,V.k)}else return;sucio=true;e.preventDefault()};
   const tocar=i=>{if(i<0)return;if(modo){if(modo.ok.has(i)){Mundo.mover(modo.de,i,w.p[modo.de].ej*cuanto)?sfx('paso'):sfx('no');modo=null}else{modo=null;sel=i}}else sel=i;sfx('toque');sucio=true;panelProv()};
@@ -66,7 +66,7 @@ function pantallaMundo(caja,o={}){
   const cronTexto=()=>w.cron.map(([a,t])=>añoT(a)+' · '+L(t)).join('\n');
   function hojaCron(){hoja(T('cronica')+' · '+nomN(w.nac[w.yo]),el('div.cron',{},...w.cron.slice().reverse().map(([a,t])=>el('p',{},el('b',{},añoT(a)),' ',L(t)))),el('button.gran',{onclick:()=>copiar(cronTexto())},T('exportar')))}
   // lo que interrumpe el tiempo
-  function atender(){if(ocup||!w.pend.length)return;const x=w.pend[0];ocup=true;const v=vel;const listo=()=>{w.pend.shift();ocup=false;sucio=true;firma='';cabeza();panelProv();guardar()};const n=w.nac[w.yo];
+  function atender(){if(ocup||!w.pend.length)return;const x=w.pend[0];ocup=true;const v=vel;const listo=()=>{w.pend.shift();ocup=false;sucio=true;cabeza();panelProv();guardar()};const n=w.nac[w.yo];
     if(x.k==='batalla'){const m=x.m,q=w.p[m.a],ata=m.d===w.yo;if(q.d===m.d){w.p[m.a].ej+=m.n;return listo()}const A=m.n*Mundo.fuerza(m.d),D=q.ej*Mundo.fuerza(q.d)*(1+q.fue*.28)+Math.sqrt(q.pob)*.6,mi=ata?A:D,su=ata?D:A;
       vineta({ep:epocaDe(w.a),voz:'general',t:T('batalla')+' · '+provN(m.a),x:`${nomN(w.nac[m.d])} ${m.n} — ${q.ej} ${nomN(w.nac[q.d])}`,op:[[T('dirigir'),()=>{pausaPantalla(c=>{const R=lim(su/Math.max(1,mi),.45,1.7);jugarBatalla(c,{s:w.tic,ep:epocaDe(w.a),nivel:50,rival:.42+R*.36,fuerza:lim(.8+R*.18,.85,1.1),dano:1,pide:5},z=>{G.stats.batallas++;volverMundo();if(z.como==='parla'){const e=ata?q.d:m.d;if(w.p[m.de].d===m.d)w.p[m.de].ej+=m.n;Mundo.rel(w.yo,e,18);if(w.gue[Mundo.k(w.yo,e)]!=null)Mundo.paz(w.yo,e)}else Mundo.chocar(m,z.gana?1:-1);listo()})},volverMundo)}],[T('automatico'),()=>{Mundo.chocar(m);listo()}]]})}
     else if(x.k==='dilema'){const D=DILEMAS.find(d=>d[0]===x.id),fa=FAC[x.ep],may=s=>s.charAt(0).toUpperCase()+s.slice(1);const f=s=>may(L(s).split('{A}').join(L(fa[x.v])).split('{B}').join(L(fa[1-x.v])).split('{N}').join(nomN(n)).split('{P}').join(provN(x.p)).replace(/([.?!] )([a-zñáéíóú])/g,(_,a,b)=>a+b.toUpperCase()));
@@ -79,14 +79,22 @@ function pantallaMundo(caja,o={}){
     else if(x.k==='caida'){const F=FIN_MUNDO.caida;logro('fin_caida');sfx('pierde');G.cronicas.unshift({n:n.n,a:Math.floor(w.a),t:w.cron.slice(-60)});G.cronicas=G.cronicas.slice(0,8);vineta({ep:epocaDe(w.a),voz:'silla',t:T('final')+' · '+L(F.t),x:L(F.x),op:[[T('exilio'),()=>{w.yo=-1;w.pend=[];ocup=false;vel=0;cabeza();lado();panelProv();sucio=true}],[T('salir'),()=>{Mundo.w=null;G.mundo=null;guardar();irInicio()}]]})}
     else listo()}
   const volverMundo=()=>{volverMundoQuita();Bucle.poner(cuadro);sucio=true};mundoVa=i=>{sel=i;centrar(i);panelProv();sucio=true};
-  const dibujaMapa=()=>{const g=Z.g,W=Z.w,H=Z.h,e=E();if(w.sucio||firma!==w.tic+'/'+w.nac.length){firma=w.tic+'/'+w.nac.length;fr=Geo.fronteras(i=>w.p[i].d)}
-    const mar=mezcla(e.cielo[1],'#0b1a28',.82);g.fillStyle=mar;g.fillRect(0,0,W,H);
-    if(globo){const R=Math.min(W,H)*.46*Gl.r,cy=H*.47;disco(g,W/2,cy,R*1.03,'#0c0a10');disco(g,W/2,cy,R,mezcla(mar,e.cielo[0],.18));g.save();g.beginPath();g.arc(W/2,cy,R,0,TAU);g.clip();Geo.globo(g,W/2,cy,R,Gl.lon,Gl.lat,i=>i===sel?'#fff':colorProv(w,i,capa),{borde:'rgba(10,8,14,.45)'});g.globalAlpha=.35;g.beginPath();g.arc(W/2,cy,R,-Math.PI*.42,Math.PI*.42);g.arc(W/2-R*.35,cy,R*1.06,Math.PI*.36,-Math.PI*.36,true);g.fillStyle='#07060c';g.fill();g.restore();return}
-    acota();const ox=W/2-V.x*V.k,oy=H/2-V.y*V.k,d=Z.dpr;g.save();g.setTransform(d*V.k,0,0,d*V.k,d*ox,d*oy);const x0=V.x-W/2/V.k,x1=V.x+W/2/V.k,y0=V.y-H/2/V.k,y1=V.y+H/2/V.k,ve=i=>{const c=Geo.caja[i];return c[2]>x0&&c[0]<x1&&c[3]>y0&&c[1]<y1};
-    g.lineJoin='round';g.strokeStyle='rgba(8,6,12,.55)';g.lineWidth=7/V.k;g.stroke(fr.c);
-    for(let i=0;i<NP;i++)if(ve(i)){g.fillStyle=colorProv(w,i,capa);g.fill(Geo.cam[i])}
+  // El terreno (rellenos y fronteras) se guarda en una lámina un poco más grande que la pantalla; al arrastrar solo se mueve la lámina.
+  const lam={c:document.createElement('canvas'),k:0,x:0,y:0,f:'',t:0};let fD='',quieto=0;
+  const firmaD=()=>{let h=2166136261;for(let i=0;i<NP;i++){const q=w.p[i];h=Math.imul(h^(q.d+(q.q||0)*1009+(q.inq>55?40009:0)+(capa?Math.round(w.nac[q.d].pol/4)*70001:0)),16777619)}return h+'/'+capa};
+  const hacerLamina=mar=>{const d=Z.dpr,mg=.22,W=Z.w*(1+mg*2),H=Z.h*(1+mg*2);if(lam.c.width!==Math.round(W*d)||lam.c.height!==Math.round(H*d)){lam.c.width=Math.round(W*d);lam.c.height=Math.round(H*d)}Object.assign(lam,{k:V.k,x:V.x,y:V.y,W,H,mar});const g=lam.c.getContext('2d'),ox=W/2-V.x*V.k,oy=H/2-V.y*V.k;g.setTransform(1,0,0,1,0,0);g.fillStyle=mar;g.fillRect(0,0,lam.c.width,lam.c.height);g.setTransform(d*V.k,0,0,d*V.k,d*ox,d*oy);
+    const x0=V.x-W/2/V.k,x1=V.x+W/2/V.k,y0=V.y-H/2/V.k,y1=V.y+H/2/V.k,ve=i=>{const c=Geo.caja[i];return c[2]>x0&&c[0]<x1&&c[3]>y0&&c[1]<y1};
+    g.lineJoin='round';g.strokeStyle='rgba(8,6,12,.55)';g.lineWidth=7/V.k;g.stroke(fr.c);const gru=new Map();
+    for(let i=0;i<NP;i++)if(ve(i)){const c=colorProv(w,i,capa);let P=gru.get(c);if(!P)gru.set(c,P=new Path2D());P.addPath(Geo.cam[i])}for(const [c,P] of gru){g.fillStyle=g.strokeStyle=c;g.fill(P);g.lineWidth=.7/V.k;g.stroke(P)}
     if(V.k>5){g.strokeStyle='rgba(10,8,14,.28)';g.lineWidth=.8/V.k;for(let i=0;i<NP;i++)if(ve(i))g.stroke(Geo.cam[i])}
-        g.strokeStyle='#0c0a10';g.lineWidth=2.1/V.k;g.stroke(fr.n);g.lineWidth=1.3/V.k;g.stroke(fr.c);
+    g.strokeStyle='#0c0a10';g.lineWidth=2.1/V.k;g.stroke(fr.n);g.lineWidth=1.3/V.k;g.stroke(fr.c)};
+  const dibujaMapa=()=>{const g=Z.g,W=Z.w,H=Z.h,e=E();const nf=firmaD();if(!fr||nf!==fD){fD=nf;fr=Geo.fronteras(i=>w.p[i].d);lam.k=0}
+    const mar=mezcla(e.cielo[1],'#0b1a28',.82);g.fillStyle=mar;g.fillRect(0,0,W,H);
+    if(globo){const R=Math.min(W,H)*.46*Gl.r,cy=H*.47;disco(g,W/2,cy,R*1.03,'#0c0a10');disco(g,W/2,cy,R,mezcla(mar,e.cielo[0],.18));g.save();g.beginPath();g.arc(W/2,cy,R,0,TAU);g.clip();Geo.globo(g,W/2,cy,R,Gl.lon,Gl.lat,i=>i===sel?'#fff':colorProv(w,i,capa),{borde:'rgba(10,8,14,.45)',ligero:dedos.size>0||Mundo.w!==w});g.globalAlpha=.35;g.beginPath();g.arc(W/2,cy,R,-Math.PI*.42,Math.PI*.42);g.arc(W/2-R*.35,cy,R*1.06,Math.PI*.36,-Math.PI*.36,true);g.fillStyle='#07060c';g.fill();g.restore();return}
+    acota();const ox=W/2-V.x*V.k,oy=H/2-V.y*V.k,d=Z.dpr,ve=i=>{const c=Geo.caja[i];return c[2]*V.k+ox>0&&c[0]*V.k+ox<W&&c[3]*V.k+oy>0&&c[1]*V.k+oy<H};
+    let q=V.k/lam.k;const lx=()=>W/2+(lam.x-V.x)*V.k-lam.W*q/2,ly=()=>H/2+(lam.y-V.y)*V.k-lam.H*q/2;
+    if(!lam.k||lam.mar!==mar||q>1.7||q<.72||(!dedos.size&&quieto>.16&&q!==1)||(V.k>kmin()*1.02&&(lx()>1||ly()>1||lx()+lam.W*q<W-1||ly()+lam.H*q<H-1))){hacerLamina(mar);q=1}
+    g.drawImage(lam.c,lx(),ly(),lam.W*q,lam.H*q);g.save();g.setTransform(d*V.k,0,0,d*V.k,d*ox,d*oy);g.lineJoin='round';
     if(modo){g.globalAlpha=.75;g.fillStyle='#ffd23f';for(const i of modo.ok)g.fill(Geo.cam[i]);g.globalAlpha=1;g.stroke(fr.n)}
     if(sel>=0){g.strokeStyle='#fff';g.lineWidth=4/V.k;g.stroke(Geo.cam[sel]);g.strokeStyle='#0c0a10';g.lineWidth=1.2/V.k;g.stroke(Geo.cam[sel])}g.restore();
     const aP=(lo,la)=>[lo*V.k+ox,MY(la)*V.k+oy];g.textAlign='center';g.textBaseline='middle';
@@ -97,7 +105,7 @@ function pantallaMundo(caja,o={}){
     g.lineJoin='round';const usados=[];w.nac.map((n,i)=>[n,i]).filter(([n])=>n.viva&&n.np&&n.cap>=0).sort((a,b)=>b[0].np-a[0].np).slice(0,70).forEach(([n])=>{const s=Math.min(30,Math.sqrt(n.np)*V.k*.62);if(s<10||n.cap<0)return;const p=MAPA.prov[n.cap],[X,Y0]=aP(p[2],p[3]),Y=Y0-18;if(X<-50||X>W+50||Y<0||Y>H)return;const t=nomN(n).toUpperCase();g.font=`900 ${s}px Titulo,Texto,sans-serif`;const a=g.measureText(t).width/2;if(usados.some(u=>Math.abs(u[0]-X)<u[2]+a&&Math.abs(u[1]-Y)<(u[3]+s)*.55))return;usados.push([X,Y,a,s]);g.strokeStyle='rgba(8,6,12,.85)';g.lineWidth=s*.2;g.strokeText(t,X,Y);g.fillStyle='#fff';g.fillText(t,X,Y)});
     if(w.visita){const X=W*.5,Y=H*.24,R=Math.min(W,H)*.09;disco(g,X,Y,R,'#0c0a10');g.beginPath();g.arc(X,Y,R,-Math.PI/2,Math.PI/2);g.fillStyle='#fff';g.fill();disco(g,X,Y,R*.62,'#ff7ac0');g.fillStyle='#0c0a10';g.font='900 20px Titulo,sans-serif';g.fillText(Math.round(w.polM),X,Y+1)}
   };
-  const cuadro=dt=>{if(Z.medir().nuevo){Z.nuevo=false;sucio=true}
+  const cuadro=dt=>{if(Z.medir().nuevo){Z.nuevo=false;sucio=true;lam.k=0}if(sucio)quieto=0;else if((quieto+=dt)>.16&&!globo&&lam.k&&lam.k!==V.k&&!dedos.size)sucio=true;
     if(vel&&!ocup&&!w.pend.length&&w.yo>=0){ac+=dt*G.aj.ritmo/[1,1.15,.55,.2][vel];if(ac>=1){ac=0;Mundo.paso();sucio=true;while(Mundo.avisos.length){const a=Mundo.avisos.shift(),d=el('p'+(a.mal?'.mal':a.bien?'.bien':''),{onclick:()=>{if(a.en!=null){sel=a.en;centrar(sel);panelProv()}}},el('small',{},añoT(w.a)),' ',L(a.t));diario.prepend(d);while(diario.children.length>4)diario.lastChild.remove();setTimeout(()=>d.remove(),9000);if(a.mal)sfx('alerta')}if(w.tic%40===0)guardar()}if(w.mov.length)sucio=true}
     if(w.pend.length&&!ocup)atender();if((ref+=dt)>.5){ref=0;if(vel){cabeza();if(sel>=0&&!modo&&!panel.contains(document.activeElement))panelProv()}}
     if(sucio){sucio=false;dibujaMapa()}};

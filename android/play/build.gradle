@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' version '8.13.2' }
+
+def nx = new Properties()
+file('pol.properties').withInputStream { nx.load(it) }
+def ks = System.getenv('POL_KS')
+
+android {
+    namespace 'com.infinitetree.polarizacion'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'com.infinitetree.polarizacion'
+        minSdk 24
+        targetSdk 36
+        versionCode System.getenv('POL_CODE').toInteger()
+        versionName System.getenv('POL_VERSION')
+        manifestPlaceholders = [admobApp: nx['admob.app']]
+        buildConfigField 'String', 'ANUNCIO', "\"${nx['admob.entreNiveles']}\""
+        buildConfigField 'String', 'LICENCIA', "\"${nx['play.claveLicencia'] ?: ''}\""
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_11; targetCompatibility JavaVersion.VERSION_11 }
+    // El mismo código y los mismos íconos de la APK directa, más la tienda y los anuncios
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ['../java', 'java']
+        res.srcDirs = ['../res']
+        assets.srcDirs = [System.getenv('POL_ASSETS') ?: 'build/juego']
+    }
+    signingConfigs {
+        if (ks) titular { storeFile file(ks); storePassword System.getenv('POL_KS_PASS'); keyAlias System.getenv('POL_KS_ALIAS') ?: 'polarizacion'; keyPassword System.getenv('POL_KS_PASS') }
+    }
+    buildTypes.release {
+        minifyEnabled true
+        shrinkResources true
+        proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'reglas.pro'
+        if (ks) signingConfig signingConfigs.titular
+    }
+    bundle { language { enableSplit false } }
+    lint { abortOnError true; checkReleaseBuilds true; disable 'GradleDependency', 'AndroidGradlePluginVersion', 'NewerVersionAvailable', 'OldTargetApi' }
+}
+
+dependencies {
+    implementation 'com.android.billingclient:billing:9.2.1'
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+}

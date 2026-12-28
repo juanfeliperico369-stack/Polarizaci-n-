@@ -51,9 +51,11 @@ GG.forEach((g,i)=>{
   polis=polis.filter((p,j)=>j===0||(p[1]>8&&p[1]>may*.004)).slice(0,14);
   prov.push({g:grupos[g.id], /* el filtro borra las geometrías diminutas: el número de orden ya no sirve */r:polis.map(p=>p[0].map(idArco)),vac:may<1});
 });
+// capital real de cada país: la provincia que la contiene (o la más cercana del mismo país)
+const caps={};for(const c of lee('pp')){const q=c.properties;if(q.adm0cap!==1||(caps[q.adm0_a3]&&caps[q.adm0_a3].w>q.pop_max))continue;const pt=c.geometry.coordinates;let k=-1,m=9,f=-1;prov.forEach((p,i)=>{if(p.g.a3!==q.adm0_a3)return;for(const j of p.g.m){const d=d3.geoContains(fs1[j],pt)?-1:d3.geoDistance(cen[j],pt);if(d<m){m=d;k=i;f=j}}});if(k>=0)caps[q.adm0_a3]={w:q.pop_max,k,f}}
 const REG=new Set(['FRA','ITA','ESP','GBR','GRC','PHL']), yaReg=new Set();
-const nom=(g)=>{const l=g.m.map(i=>fs1[i]).sort((a,b)=>b.area-a.area);const p=l[0].properties;const n=grupos.filter(x=>x.a3===g.a3).length===1?null:p;
-  const li=s=>(s||'').replace(/^(Departamento de(l)?|Provincia de(l)?|Estado de(l)?|Región de(l)?|Óblast de|Gobernación de|Prefectura de|Condado de|Distrito de(l)?|Región|Provincia) /,'').replace(/ (Department|Province|State|Region|Oblast|Governorate|Prefecture|County|District)$/,'');
+const nom=(g,i)=>{const cc=caps[g.a3],l=cc&&cc.k===i&&cc.f>=0?[fs1[cc.f]]:g.m.map(i=>fs1[i]).sort((a,b)=>b.area-a.area);const p=l[0].properties;const n=grupos.filter(x=>x.a3===g.a3).length===1?null:p;
+  const li=s=>/Federal/.test(s||'')?s:(s||'').replace(/^(Departamento de(l)?|Provincia de(l)?|Estado de(l)?|Región de(l)?|Óblast de|Gobernación de|Prefectura de|Condado de|Distrito de(l)?|Región|Provincia) /,'').replace(/ (Department|Province|State|Region|Oblast|Governorate|Prefecture|County|District)$/,'');
   if(n&&REG.has(g.a3)&&p.region&&!yaReg.has(g.a3+p.region)){yaReg.add(g.a3+p.region);return [p.region,p.region]}
   return n?[li(p.name_es||p.name),li(p.name_en||p.name)]:[paises[g.a3].NAME_ES,paises[g.a3].NAME_EN]};
 // costas y enlaces de mar
@@ -70,7 +72,7 @@ const a3s=[...new Set(prov.map(p=>p.g.a3))];
 const cod=a=>{let s='',x=0,y=0;const e=v=>{v=v<0?-v*2-1:v*2;let o='';do{let d=v%46;v=Math.floor(v/46);if(v)d+=46;o+=String.fromCharCode(d<57?d+35:d+36)}while(v);return o};for(const p of a){s+=e(p[0]-x)+e(p[1]-y);x=p[0];y=p[1]}return s};
 const CONT={Africa:'AF',Asia:'AS',Europe:'EU','North America':'NA','South America':'SA',Oceania:'OC'};
 const out={q:Q,arcos:arcos.map(cod),
- paises:a3s.map(a=>{const p=paises[a];return [a,LENG.map(l=>p['NAME_'+l.toUpperCase()]||p.NAME_EN),+((p.POP_EST||1e5)/1e6).toFixed(2),Math.round((p.GDP_MD||500)/1000*10)/10,CONT[p.CONTINENT]||'OC']}),
- prov:prov.map((p,i)=>{const [a,b]=nom(p.g);return [a3s.indexOf(p.g.a3),a===b?a:a+'|'+b,Math.round(p.g.c[0]*10)/10,Math.round(p.g.c[1]*10)/10,Math.round(p.g.a/1000),p.r,veci[i].filter(j=>j>i)]}),mar};
+ paises:a3s.map(a=>{const p=paises[a];return [a,LENG.map(l=>p['NAME_'+l.toUpperCase()]||p.NAME_EN),+((p.POP_EST||1e5)/1e6).toFixed(2),Math.round((p.GDP_MD||500)/1000*10)/10,CONT[p.CONTINENT]||'OC',caps[a]?.k??-1]}),
+ prov:prov.map((p,i)=>{const [a,b]=nom(p.g,i);return [a3s.indexOf(p.g.a3),a===b?a:a+'|'+b,Math.round(p.g.c[0]*10)/10,Math.round(p.g.c[1]*10)/10,Math.round(p.g.a/1000),p.r,veci[i].filter(j=>j>i)]}),mar};
 const js='// Generado por tools/mapa.mjs con Natural Earth (dominio público). No se edita a mano.\nconst MAPA='+JSON.stringify(out)+';\n';
 fs.writeFileSync('src/mapa.js',js); console.log('provincias',N,'países',a3s.length,'arcos',arcos.length,'puntos',arcos.reduce((s,a)=>s+a.length,0),'KB',js.length>>10,'mar',mar.length,'vacías',prov.filter(p=>p.vac).length);
