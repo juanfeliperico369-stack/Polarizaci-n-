@@ -1,5 +1,7 @@
 # Relevo · Polarización
 
+> **Entrega de cierre de la sección de apoyo (29‑dic‑2026):** `entrega/ENTREGA-1.4.0.md`. Qué se hizo, cómo verificarlo y qué falta.
+
 ## Prompt para la IA que sigue
 *Copia desde aquí.*
 
