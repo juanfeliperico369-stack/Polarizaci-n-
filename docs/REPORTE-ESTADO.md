@@ -1,4 +1,4 @@
-# Reporte de estado · 28‑dic‑2026 · versión 1.2.0
+# Reporte de estado · 29‑dic‑2026 · versión 1.3.0
 
 **En una frase:** el juego está completo y estable en el navegador; falta que lo juegue gente y probarlo en aparatos reales.
 
@@ -9,6 +9,7 @@
 | La Capital y modo barra | ✅ en Chromium · ⏳ Windows real |
 | Interfaz en nueve idiomas | ✅ · ⏳ revisión de nativos |
 | Historia | ✅ en nueve idiomas desde la 1.2.0 · ⏳ revisión de nativos |
+| Luz y relieve | ✅ en Chromium, con GPU simulada · ⏳ velocidad en aparatos reales |
 | Página oficial | ✅ lista · 👤 activar Pages |
 | Android | ✅ APK de prueba · 👤 llave · ⏳ paquete de Play |
 | Windows, Mac, Linux | ✅ armados · ⏳ sin abrir en un equipo real · sin firma |

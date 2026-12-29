@@ -6,7 +6,7 @@ description: Trabajar en Polarización (repositorio Polarizaci-n-), juego de his
 
 1. Lee `docs/RELEVO.md` (estado, mapa del código, trampas) y `docs/BIBLIA.md` § 5 (reglas que no se rompen).
 2. Edita `src/`. Nunca `dist/`, `src/mapa.js`, `docs/HISTORIA*.md` ni `docs/negocio/SIMULACION.md`: se generan.
-3. Comprueba: `npm run construir && npm run prueba`. Si tocaste pantallas: `node pruebas/recorrido.mjs web`, y una vez con `ru` (el idioma más largo): `node pruebas/recorrido.mjs web '' ru`. Si tocaste dibujo: `node pruebas/rendimiento.mjs`.
+3. Comprueba: `npm run construir && npm run prueba`. Si tocaste pantallas: `node pruebas/recorrido.mjs web`, y una vez con `ru` (el idioma más largo): `node pruebas/recorrido.mjs web '' ru`. Si tocaste dibujo o luz: `node pruebas/rendimiento.mjs` y `npm run prueba:luz`.
 
 ## Cómo se hace cada cosa
 - **Un texto de interfaz:** `src/textos-ui.js`, los nueve idiomas en su orden, y se usa con `T('clave')`.
@@ -16,6 +16,8 @@ description: Trabajar en Polarización (repositorio Polarizaci-n-), juego de his
 - **Un escenario:** `src/mundo-datos.js`: `ID:Nombre|Name:PAÍSES`, con `v` `^` `<` `>` para cortar por latitud o longitud.
 - **Animación:** siempre por tiempo (`dt`), nunca por cuadro, y con `Bucle`. Lo quieto se dibuja una vez.
 - **Un canal nuevo:** `CANAL` en `tools/build.mjs`.
+
+- **Luz:** lo nuevo que se dibuje en una escena lleva antes `capa(g, distancia, material)` y va dentro de `paisaje()` o de `Luz.pinta()`. Siempre debe verse bien con la luz apagada. Tabla de recursos: `docs/ARTE.md`.
 
 ## Tono
 La Silla habla corto y seco, en segunda persona. Humor sin burlarse de los muertos. Ninguna persona viva, partido ni marca. Nunca decirle al jugador qué pensar: mostrarle lo que costó.

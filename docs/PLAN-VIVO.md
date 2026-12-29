@@ -26,4 +26,5 @@ Versión **1.1.0** (28‑dic‑2026): el juego está completo y se puede jugar d
 4. ✅ Traducir la historia a fr, pt, it, ru, ja, zh y hi (1.2.0): 1.386 textos por idioma, en `src/idiomas/`.
 5. ⏳ Revisión de los idiomas por hablantes nativos.
 6. 👤 Búsqueda de marca, cuentas de tienda y enlace de donación (`PREGUNTAS.md`).
-7. ⏳ Prueba cerrada en Google Play y salida escalonada (`LANZAMIENTO.md`).
+7. ✅ Luz, relieve, cielo, agua y día y noche sin perder el arte de tinta (1.3.0, `ARTE.md`). ⏳ Medir los cuadros por segundo en celulares reales.
+8. ⏳ Prueba cerrada en Google Play y salida escalonada (`LANZAMIENTO.md`).

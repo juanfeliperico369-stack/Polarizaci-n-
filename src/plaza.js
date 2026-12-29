@@ -47,12 +47,13 @@ function jugarPlaza(caja,o,fin){
   c.onkeydown=e=>{const k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){foco=lim(foco+(k==='ArrowLeft'?-.08:.08),-1,1);pinta()}else if(k>='1'&&k<='4'){sel=Math.min(j.mano.length-1,+k-1);pinta()}else if(k==='Enter'||k===' ')decir();else return;e.preventDefault()};
   pinta();c.focus({preventScroll:true});
   Bucle.poner((dt,t)=>{Z.medir();const g=Z.g,w=Z.w,h=Z.h,a=eje(),hp=h-104,cx=w/2,cy=hp*.52,q=G.aj.calma?0:1;
+    const m=PlazaJuego.medir(j.g),piso=g=>{capa(g,.5,'suelo');
     g.fillStyle=mezcla(E.sue,E.cielo[0],.22);g.fillRect(0,0,w,h);
     // piso de la plaza con la grieta que se abre
-    const m=PlazaJuego.medir(j.g);g.save();g.beginPath();g.ellipse(cx,cy,w*.47,hp*.46,0,0,TAU);g.fillStyle=mezcla(E.muro,E.sue,.35);g.fill();g.clip();g.fillStyle=trama(g,oscuro(E.sue,.2),10,1.6);g.fillRect(0,0,w,hp);
-    const gr=m.pol/100*w*.09;const p=[];for(let i=0;i<=8;i++)p.push(cx+Math.sin(i*2.3)*w*.018-gr*(.6+.4*Math.sin(i*1.7)),hp*i/8);for(let i=8;i>=0;i--)p.push(cx+Math.sin(i*2.3)*w*.018+gr*(.6+.4*Math.cos(i*1.3)),hp*i/8);poli(g,p,oscuro(E.sue,.6));g.restore();
+    capa(g,.44,'suelo');g.save();g.beginPath();g.ellipse(cx,cy,w*.47,hp*.46,0,0,TAU);g.fillStyle=mezcla(E.muro,E.sue,.35);g.fill();g.clip();g.fillStyle=trama(g,oscuro(E.sue,.2),10,1.6);g.fillRect(0,0,w,hp);
+    const gr=m.pol/100*w*.09;const p=[];for(let i=0;i<=8;i++)p.push(cx+Math.sin(i*2.3)*w*.018-gr*(.6+.4*Math.sin(i*1.7)),hp*i/8);for(let i=8;i>=0;i--)p.push(cx+Math.sin(i*2.3)*w*.018+gr*(.6+.4*Math.cos(i*1.3)),hp*i/8);capa(g,.6,'suelo');poli(g,p,oscuro(E.sue,.6));g.restore();
     // la tarima con la silla
-    sillaDib(g,cx,cy+hp*.09,hp*.17,o.ep,t);
+    capa(g,.2,'silla');sillaDib(g,cx,cy+hp*.09,hp*.17,o.ep,t)};if(!Luz.pinta(g,w,h,{ep:o.ep,t,hz:.02,cx:.5,piso:1,clave:'plaza',cada:.2,fps:30,quieto:G.aj.calma,dib:piso}))piso(g);
     if(onda>0){onda-=dt*1.1;g.globalAlpha=Math.max(0,onda)*.7;g.strokeStyle=mezcla(polo(0),polo(1),lim((foco+1)/2,0,1));g.lineWidth=8;g.beginPath();g.ellipse(cx,cy,(1-onda)*w*.5,(1-onda)*hp*.48,0,0,TAU);g.stroke();g.globalAlpha=1}
     const R=Math.max(3.6,Math.min(w,hp*1.3)*.0135);
     const orden=j.orden||(j.orden=j.g.slice().sort((x,y)=>x.y-y.y));

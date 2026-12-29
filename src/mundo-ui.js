@@ -88,6 +88,7 @@ function pantallaMundo(caja,o={}){
     g.lineJoin='round';g.strokeStyle='rgba(8,6,12,.55)';g.lineWidth=7/V.k;g.stroke(fr.c);const gru=new Map();
     for(let i=0;i<NP;i++)if(ve(i)){const c=colorProv(w,i,capa);let P=gru.get(c);if(!P)gru.set(c,P=new Path2D());P.addPath(Geo.cam[i])}for(const [c,P] of gru){g.fillStyle=g.strokeStyle=c;g.fill(P);g.lineWidth=.7/V.k;g.stroke(P)}
     if(V.k>5){g.strokeStyle='rgba(10,8,14,.28)';g.lineWidth=.8/V.k;for(let i=0;i<NP;i++)if(ve(i))g.stroke(Geo.cam[i])}
+    Luz.mapa(lam.c,mar,V.x,V.y,W/V.k,H/V.k);g.setTransform(d*V.k,0,0,d*V.k,d*ox,d*oy);
     g.strokeStyle='#0c0a10';g.lineWidth=2.1/V.k;g.stroke(fr.n);g.lineWidth=1.3/V.k;g.stroke(fr.c)};
   const dibujaMapa=()=>{const g=Z.g,W=Z.w,H=Z.h,e=E();const nf=firmaD();if(!fr||nf!==fD){fD=nf;fr=Geo.fronteras(i=>w.p[i].d);lam.k=0}
     const mar=mezcla(e.cielo[1],'#0b1a28',.82);g.fillStyle=mar;g.fillRect(0,0,W,H);

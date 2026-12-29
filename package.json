@@ -1,6 +1,6 @@
 {
   "name": "polarizacion",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "description": "Polarización: juego de historia, política y estrategia en un solo HTML, sin conexión.",
@@ -8,6 +8,7 @@
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "construir": "node tools/build.mjs",
-    "prueba": "node tools/idiomas.mjs && node pruebas/textos.mjs && node pruebas/mapa.mjs && node pruebas/historia.mjs && node pruebas/dilemas.mjs && node pruebas/plaza.mjs && node pruebas/decretos.mjs && node pruebas/batalla.mjs && node pruebas/mundo.mjs 120"
+    "prueba": "node tools/idiomas.mjs && node pruebas/textos.mjs && node pruebas/mapa.mjs && node pruebas/historia.mjs && node pruebas/dilemas.mjs && node pruebas/plaza.mjs && node pruebas/decretos.mjs && node pruebas/batalla.mjs && node pruebas/mundo.mjs 120",
+    "prueba:luz": "node pruebas/luz.mjs"
   }
 }

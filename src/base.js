@@ -16,7 +16,7 @@ function el(s,a,...h){const [t,...c]=s.split('.'),e=document.createElement(t||'d
 // los hijos nulos o falsos se ignoran, para escribir condiciones sin escribir «null» en pantalla
 if(typeof Element!=='undefined')for(const k of ['append','prepend','replaceChildren']){const f=Element.prototype[k];Element.prototype[k]=function(...h){return f.apply(this,h.filter(x=>x!=null&&x!==false))}}
 const NUEVO=()=>({v:1,idioma:null,creada:Date.now(),
-  aj:{musica:.5,efectos:.7,texto:1,contraste:false,calma:false,daltonico:0,lector:false,autobatalla:false,vibrar:true,zurdo:false,ritmo:1,avisar:true},
+  aj:{musica:.5,efectos:.7,texto:1,contraste:false,calma:false,daltonico:0,lector:false,autobatalla:false,vibrar:true,zurdo:false,ritmo:1,avisar:true,luz:'auto'},
   perfil:{xp:0,sellos:0,todo:false,mios:{},puesto:{tinta:'imprenta',silla:'piedra',bandera:'corte',marco:'recto'},logros:{},cuaderno:{}},
   cam:{nivel:1,ras:{u:0,d:0,p:0,f:0,v:0,m:0},marcas:{},hecho:{},final:null,vueltas:0},
   ciudad:null,mundo:null,cronicas:[],stats:{batallas:0,parlamentos:0,plazas:0,muertes:0,rescates:0,unidos:0,encendidos:0}});
