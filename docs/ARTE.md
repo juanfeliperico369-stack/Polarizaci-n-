@@ -49,4 +49,4 @@ También es código (`src/sonido.js`): música que se arma sola, con una escala 
 Botones de 44 px o más, una sola acción amarilla por pantalla, textos cortos. Se prueba en 412 × 860 y en 1366 × 768.
 
 ## Lo que falta pulir
-Más variedad de gestos en los retratos, animación al caminar en la batalla y clima en el mapa.
+Clima en el mapa de El Mundo. Desde la 1.4.0 los retratos hablan, respiran y fruncen el ceño (`GESTO`), los soldados caminan con rodillas y las batallas tienen lluvia, niebla, nieve y viento dibujados en tinta.

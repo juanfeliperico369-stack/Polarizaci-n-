@@ -20,6 +20,7 @@ Pedido único del 28‑dic‑2026, resumido.
 | iOS, Steam, Epic, Microsoft, Amazon, GOG | ⏳ el canal de pago está listo; faltan cuentas y, para iOS, un Mac | `LANZAMIENTO.md` |
 | Español y al menos ocho idiomas bien adaptados | ✅ interfaz e historia en nueve · ⏳ revisión de nativos | `PLAN-VIVO.md` |
 | Recursos de renderizado (ruido, relieve, sombras, cielo, nubes, agua, niebla, ACES y los demás) sin perder el arte | ✅ 1.3.0 · ⏳ medir en aparatos reales | `ARTE.md`, «La luz» |
+| «Sigue desarrollando, mejorando y haciendo más completo el juego» (29‑dic) | ✅ 1.4.0: dos jugadores, reto del día, clima, láminas y gestos | `BIBLIA.md` § 3 |
 | DLC «After Apocalypse» en 3D | ⏳ propuesta, sin empezar | `PROPUESTAS.md` |
 | Usar Motor City, Like Book o Industry Art si convenía | ✅ se decidió no usarlos en la 1.0 | `PROPUESTAS.md` § 4 |
 | Huevos de pascua de otros proyectos | ✅ la lata de galletas | Siete toques al título |

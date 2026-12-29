@@ -15,8 +15,8 @@ class PlazaJuego{
   constructor(o){this.o=o;const r=this.r=azar(o.s||1);this.n=o.n||150;this.quedan=o.palabras||8;this.g=[];const sep=o.sep??.6,ses=o.sesgo||0;
     for(let i=0;i<this.n;i++){const l=r()<.5+ses?-1:1,c=r()<(o.centro??.2);const q=c?(r()-.5)*.7:l*sep+(r()+r()-1)*.42;this.g.push({o:lim(q,-1,1),x:r(),y:r(),f:r(),v:0})}
     this.repartir()}
-  repartir(){const m=this.o.meta.m,base=m==='unir'?[0,1,3,4,7,1,3,5]:m==='encender'?[6,5,2,6,4,1,2,6]:[2,1,3,0,5,2,7,4];const l=base.slice(),h=[];while(h.length<4){const i=Math.floor(this.r()*l.length),x=l.splice(i,1)[0];if(!h.includes(x))h.push(x);if(!l.length)break}this.mano=h}
-  static medir(g){let a=0,b=0,sa=0,sb=0,mio=0;for(const p of g){if(p.o<-.2){a++;sa-=p.o}else if(p.o>.2){b++;sb+=p.o}if(p.o>.12)mio++}const n=g.length,d=((a?sa/a:0)+(b?sb/b:0))/2;return{pol:Math.round(lim(200*Math.sqrt(a*b)/n*d*1.12,0,100)),mio:Math.round(100*mio/n),a:Math.round(100*a/n),b:Math.round(100*b/n)}}
+  repartir(){const m=this.o.meta.m,base=m==='unir'?[0,1,3,4,7,1,3,5]:m==='encender'?[6,5,2,6,4,1,2,6]:m==='duelo'?[2,1,3,0,5,7,2,1,3]:[2,1,3,0,5,2,7,4];const l=base.slice(),h=[];while(h.length<4){const i=Math.floor(this.r()*l.length),x=l.splice(i,1)[0];if(!h.includes(x))h.push(x);if(!l.length)break}this.mano=h}
+  static medir(g){let a=0,b=0,sa=0,sb=0,mio=0,suyo=0;for(const p of g){if(p.o<-.2){a++;sa-=p.o}else if(p.o>.2){b++;sb+=p.o}if(p.o>.12)mio++;else if(p.o<-.12)suyo++}const n=g.length,d=((a?sa/a:0)+(b?sb/b:0))/2;return{pol:Math.round(lim(200*Math.sqrt(a*b)/n*d*1.12,0,100)),mio:Math.round(100*mio/n),suyo:Math.round(100*suyo/n),a:Math.round(100*a/n),b:Math.round(100*b/n)}}
   efecto(p,c,f){const [id,,,al,fu,re,fr]=PALABRAS[c],d=f-p.o,ad=Math.abs(d);
     if(id==='relato')return Math.abs(p.o)>.35?-p.o*fu*1.3:0;if(id==='verdad')return -p.o*fu*1.5;if(id==='silencio')return 0;
     if(id==='culpa'){const l=f>=0?1:-1;return p.o*l>-.15?(l-p.o)*fu*.7:(-l-p.o)*fr}
@@ -25,22 +25,29 @@ class PlazaJuego{
   decir(i,f){const c=this.mano[i];for(const p of this.g)p.o=lim(p.o+this.efecto(p,c,f)*(.8+p.f*.4),-1,1);this.murmullo(PALABRAS[c][0]==='silencio'?5:2);this.quedan--;this.repartir();return this.fin()}
   prever(i,f){const c=this.mano[i],g=this.g.map(p=>({o:lim(p.o+this.efecto(p,c,f),-1,1)}));return PlazaJuego.medir(g)}
   cumple(){const m=PlazaJuego.medir(this.g),t=this.o.meta;return t.m==='unir'?m.pol<=t.x:t.m==='encender'?m.pol>=t.x:m.mio>=t.x&&m.pol<=t.y}
-  fin(){if(this.cumple())return 'gana';return this.quedan<=0?'pierde':null}
+  /** De a dos: turnos alternos. Si la plaza se parte, pierden los dos; si se junta, ganan los dos; si no, manda quien tenga más gente. */
+  finDuo(){const m=PlazaJuego.medir(this.g),t=this.o.meta;if(m.pol>=t.y)return 'parte';if(m.pol<=t.x)return 'junta';return this.quedan>0?null:m.suyo===m.mio?'junta':m.suyo>m.mio?0:1}
+  fin(){if(this.o.meta.m==='duelo')return this.finDuo();if(this.cumple())return 'gana';return this.quedan<=0?'pierde':null}
 }
 function metaPlaza(tipo,niv){const d=niv/100;return tipo==='Pu'?{m:'unir',x:Math.round(mez(34,20,d))}:tipo==='Pe'?{m:'encender',x:Math.round(mez(62,76,d))}:{m:'ganar',x:Math.round(mez(54,62,d)),y:Math.round(mez(54,44,d))}}
-const objPlaza=t=>t.m==='unir'?T('plazaUnir',t.x):t.m==='encender'?T('plazaEncender',t.x):T('plazaGanar',t.x,t.y);
+const objPlaza=t=>t.m==='duelo'?T('plazaDuelo',t.x,t.y):t.m==='unir'?T('plazaUnir',t.x):t.m==='encender'?T('plazaEncender',t.x):T('plazaGanar',t.x,t.y);
 function opcPlaza(tipo,niv,s){const d=niv/100;return{meta:metaPlaza(tipo,niv),s,n:150,palabras:tipo==='Pe'?7:9-Math.round(d),sep:tipo==='Pe'?.22:mez(.56,.72,d),centro:tipo==='Pe'?.55:mez(.26,.14,d),sesgo:tipo==='Pg'?mez(.04,.1,d):0,ep:Math.min(9,Math.floor((niv-1)/10))}}
+
+/** Plaza de a dos: siete palabras para cada uno. */
+/** Orden de habla: uno, dos, dos, uno… Quién empieza sale de la semilla. Así nadie lleva ventaja. */
+const turnoDuo=(dichas,empieza)=>(((dichas+1)>>1)+empieza)%2;
+const opcDuelo=s=>({meta:{m:'duelo',x:10,y:82},s,n:150,empieza:s%2,palabras:14,sep:.5,centro:.34,sesgo:0});
 
 /** Pantalla de la plaza: la multitud vista desde arriba y, abajo, el eje de opiniones con el foco. */
 function jugarPlaza(caja,o,fin){
-  const j=new PlazaJuego(o),E=EPOCAS[o.ep];let foco=o.meta.m==='ganar'?.4:0,sel=0,acab=false,onda=0,frase='',prev=null;
+  const j=new PlazaJuego(o),E=EPOCAS[o.ep];const duo=o.meta.m==='duelo',orilla=b=>L(b?'Orilla baja|Low bank':'Orilla alta|High bank');let turno=duo?o.empieza:0;let foco=o.meta.m==='ganar'?.4:duo?turno?.4:-.4:0,sel=0,acab=false,onda=0,frase='',prev=null;
   const c=el('canvas.lz',{tabindex:0,role:'img','aria-label':T('plaza')}),info=el('div.obj'),mano=el('div.mano'),dicho=el('div.dicho',{'aria-live':'polite'});
   caja.append(el('div.zona',{},c,info,dicho),mano);const Z=lienzo(c);
   for(const p of j.g){p.px=p.o;p.a=p.f*TAU}
   const pinta=()=>{const m=PlazaJuego.medir(j.g);prev=j.prever(sel,foco);const fl=(a,b)=>b===a?'':b>a?' ▲':' ▼';
-    info.replaceChildren(el('b',{},objPlaza(o.meta)),el('span',{},T('polarizacion')+' ',el('strong',{},m.pol),' → '+prev.pol+fl(m.pol,prev.pol)),o.meta.m==='ganar'?el('span',{css:'color:'+claro(polo(1),.3)},m.mio+'/100 → '+prev.mio+fl(m.mio,prev.mio)):null,el('span',{},T('quedan',j.quedan)));
+    info.replaceChildren(el('b',{},objPlaza(o.meta)),el('span',{},T('polarizacion')+' ',el('strong',{},m.pol),' → '+prev.pol+fl(m.pol,prev.pol)),o.meta.m==='ganar'?el('span',{css:'color:'+claro(polo(1),.3)},m.mio+'/100 → '+prev.mio+fl(m.mio,prev.mio)):null,duo?el('span',{},el('strong',{css:'color:'+claro(polo(0),.3)},m.suyo+fl(m.suyo,prev.suyo)),' : ',el('strong',{css:'color:'+claro(polo(1),.3)},m.mio+fl(m.mio,prev.mio))):null,el('span',{},T('quedan',j.quedan)),duo?el('b.turno',{css:'--c:'+polo(turno)},(turno?'':'◀ ')+T('turnoDe',orilla(turno))+(turno?' ▶':'')):null);if(duo)mano.style.cssText='box-shadow:inset 0 6px 0 '+polo(turno);
     mano.replaceChildren(...j.mano.map((k,i)=>el('button.carta'+(i===sel?'.sel':''),{onclick:()=>{if(sel===i)decir();else{sel=i;sfx('toque');pinta()}},'aria-pressed':i===sel},el('b',{},L(PALABRAS[k][1])),el('small',{},L(PALABRAS[k][2])),i===sel?el('i',{},'▶'):null)))};
-  const decir=()=>{if(acab)return;frase=L(PALABRAS[j.mano[sel]][2]);dicho.textContent=frase;onda=1;sfx(j.mano[sel]===6||j.mano[sel]===5?'golpe':'palabra');const f=j.decir(sel,foco);sel=0;pinta();if(f){acab=true;setTimeout(()=>{sfx(f==='gana'?'gana':'pierde');fin({gana:f==='gana',...PlazaJuego.medir(j.g),estrellas:f==='gana'?1+(j.quedan>0)+(j.quedan>2):0})},1100)}};
+  const decir=()=>{if(acab)return;frase=L(PALABRAS[j.mano[sel]][2]);dicho.textContent=frase;onda=1;sfx(j.mano[sel]===6||j.mano[sel]===5?'golpe':'palabra');const f=j.decir(sel,foco);sel=0;if(duo&&f==null){turno=turnoDuo(o.palabras-j.quedan,o.empieza);foco=turno?.4:-.4}pinta();if(duo&&f!=null){acab=true;setTimeout(()=>{sfx(f==='junta'?'gana':f==='parte'?'pierde':'golpe');fin({gana:f==='junta'?2:f==='parte'?-1:f,...PlazaJuego.medir(j.g)})},1100);return}if(f){acab=true;setTimeout(()=>{sfx(f==='gana'?'gana':'pierde');fin({gana:f==='gana',...PlazaJuego.medir(j.g),estrellas:f==='gana'?1+(j.quedan>0)+(j.quedan>2):0})},1100)}};
   const eje=()=>({x0:Z.w*.07,x1:Z.w*.93,y:Z.h-34});
   const mueve=e=>{const b=c.getBoundingClientRect(),a=eje();foco=lim(((e.clientX-b.left)-a.x0)/(a.x1-a.x0)*2-1,-1,1);pinta()};
   let baja=false;c.onpointerdown=e=>{baja=true;c.setPointerCapture(e.pointerId);mueve(e)};c.onpointermove=e=>baja&&mueve(e);c.onpointerup=c.onpointercancel=()=>baja=false;

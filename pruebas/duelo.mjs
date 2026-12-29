@@ -1,0 +1,18 @@
+// De a dos: ninguna orilla lleva ventaja, los tres desenlaces existen y el clima no vuelve imposible ni regalada una batalla. También el reto del día y su racha.
+import fs from 'node:fs';const lee=f=>fs.readFileSync('src/'+f,'utf8');let mal=0;const ve=(ok,...t)=>{if(!ok)mal++;console.log(ok?' ':'MAL',...t)};
+const M=new Function('window','document','matchMedia',lee('base.js').replace(/__\w+__/g,'x')+['textos-ui','epocas','historia-1','historia-2','dibujo','plaza','batalla'].map(f=>lee(f+'.js')).join('\n')+';const logro=()=>{};'+lee('duelo.js')+';return {B:BatallaJuego,op:opcBatalla,P:PlazaJuego,od:opcDuelo,tu:turnoDuo,CLIMAS,anotaReto,retoDe,rachaDe,G:()=>G,HIST,CLIMA_N}');
+const m=M({addEventListener(){}},{},()=>({matches:false})),pc=(a,b)=>Math.round(a/b*100);
+// batalla: dos máquinas iguales, sin tregua y con tregua
+for(const cl in m.CLIMAS){let a=0,N=80,T=0;for(let s=1;s<=N;s++){const j=new m.B({duo:true,rival:1,s:s*37,ep:s%10,nivel:50,pide:3,clima:cl,largo:s%2?480:950});let q=.5;while(!j.fin&&j.t<400){j.paso(.05);if((q-=.05)<=0){q=.5;const o=s%2;j.pensar(o);j.pensar(1-o);j.ordenE=false}}if(j.fin==='fuerza')a++;T+=j.t}ve(a/N>.35&&a/N<.65&&T/N<170,'duelo',cl,'gana la baja',pc(a,N)+'%','dura',Math.round(T/N)+' s')}
+{let p=0;for(let s=1;s<=40;s++){const j=new m.B({duo:true,rival:1,s:s*13,ep:4,nivel:50,pide:3,largo:480});let q=.5;while(!j.fin&&j.t<400){j.paso(.05);if((q-=.05)<=0){q=.5;for(const b of [0,1]){j.pensar(b);const h=j.her.find(h=>h.b!==b&&!j.sal[b][1-b])||j.her[0];if(h)j.rescatar(h,b);if(j.puedeParlar(b))j.mano[b]=true}j.ordenE=false}}if(j.fin==='parla')p++}ve(p>30,'si los dos rescatan y aceptan hay tregua',pc(p,40)+'%')}
+// campaña con clima: el que rescata debe seguir pasando la mayoría
+for(const cl in m.CLIMAS){let g=0,N=60;for(let s=1;s<=N;s++){const j=new m.B({...m.op('B',64,s*17),clima:cl,largo:s%2?480:950,auto:true});while(!j.fin&&j.t<400)j.paso(.05);if(j.fin!=='pierde')g++}ve(g/N>=.6,'nivel 64 con',cl,'gana',pc(g,N)+'%')}
+for(const n in m.CLIMA_N)ve(m.HIST[Math.floor((n-1)/10)][(n-1)%10][0][0]==='B','clima en batalla, nivel',n);
+// plaza: listo contra listo, listo contra azar, y los dos queriendo juntar
+const juega=(s,modo)=>{const j=new m.P(m.od(s));let f=null,t=j.o.empieza;while(f==null){const k=modo[t];let b=[-1e9,0,0];if(k==='azar')b=[0,Math.floor(j.r()*4),j.r()*2-1];else for(let i=0;i<4;i++)for(let q=-1;q<=1;q+=.1){const v=j.prever(i,q),x=k==='une'?-v.pol:(t?v.mio-v.suyo:v.suyo-v.mio)-(v.pol>74?(v.pol-74)*6:0);if(x>b[0])b=[x,i,q]}f=j.decir(b[1],b[2]);t=m.tu(14-j.quedan,j.o.empieza)}return f};
+for(const [n,mo] of [['listo contra listo',['l','l']],['listo contra azar',['l','azar']],['azar contra listo',['azar','l']],['azar contra azar',['azar','azar']],['los dos juntan',['une','une']]]){const c={0:0,1:0,junta:0,parte:0},N=100;for(let s=1;s<=N;s++)c[juega(s*7919+5,mo)]++;console.log('  plaza',n,'alta',pc(c[0],N)+'%','baja',pc(c[1],N)+'%','los dos',pc(c.junta,N)+'%','se parte',pc(c.parte,N)+'%');
+  if(n==='listo contra listo')ve(Math.abs(c[0]-c[1])<N*.2,'nadie arranca con ventaja');if(n==='listo contra azar')ve(c[0]>c[1]*4,'jugar bien sirve');if(n==='los dos juntan')ve(c.junta>N*.6,'querer juntar la plaza alcanza')}
+// reto del día
+const R=m.G().reto;ve(m.anotaReto(100,2)>0&&R.racha===1,'primer día');ve(m.anotaReto(100,1)===0&&R.est===2,'repetir no baja las estrellas');m.anotaReto(101,1);ve(R.racha===2,'racha');ve(m.rachaDe(102)===2&&m.rachaDe(103)===0,'la racha se pierde al saltarse un día');m.anotaReto(105,3);ve(R.racha===1&&R.mejor===2,'récord');
+ve(JSON.stringify(m.retoDe(20816))===JSON.stringify(m.retoDe(20816)),'mismo día, misma partida');
+console.log(mal?'duelo: '+mal+' MAL':'duelo: bien');process.exit(mal?1:0);

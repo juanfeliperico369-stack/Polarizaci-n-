@@ -18,7 +18,7 @@
 >
 > **Al terminar:** estados en `PLAN-VIVO.md` y `PEDIDOS.md`, una línea en `BITACORA.md`, `node tools/historia.mjs` si tocaste la historia, y este relevo al día.
 
-## Estado: 1.3.0, 29‑dic‑2026
+## Estado: 1.4.0, 29‑dic‑2026
 **Funciona y se comprobó en Chromium:** las 24 pantallas en celular y computador, sin errores, en los nueve idiomas (con la historia traducida, sin frases sin traducir y sin textos que se salgan); las nueve partidas de El Mundo durante 120 turnos; guardar y seguir; la pantalla de anuncio; el modo barra en el navegador; hasta 17 ms por cuadro con el procesador frenado cuatro veces.
 
 **La luz (1.3.0)** se comprobó con una GPU simulada: los sombreadores compilan, las pantallas se ven y, sin GPU, vuelve el dibujo plano. La velocidad en una GPU de celular no se ha medido.
@@ -38,6 +38,7 @@
 | `src/dilemas.js` | Los 40 dilemas de El Mundo |
 | `src/dibujo.js` | Escenas, retratos, sillas, banderas |
 | `src/luz.js` | La luz en WebGL: `paisaje()` para una escena, `Luz.pinta()` para lo demás, `Luz.globo()` y `Luz.mapa()` |
+| `src/duelo.js` | Dos jugadores, reto del día y láminas (`verLamina`) |
 | `src/plaza.js`, `decretos.js`, `ciudad.js`, `batalla.js` | Los cuatro juegos |
 | `src/mapa.js` | Generado por `tools/mapa.mjs`. No se edita |
 | `src/mundo-datos.js`, `mundo.js`, `mundo-ui.js` | Escenarios, reglas y pantalla de El Mundo |
@@ -49,6 +50,9 @@
 **Puentes:** Android usa `PolNativo` (`anuncio`, `comprar`, `restaurar`, `preparar`, `privacidad`) y le contesta a `PolTrasAnuncio`, `PolTienda`, `PolAtras` y `PolBordes`. El escritorio usa `polBarra`; la página con `#barra` es la tira.
 
 ## Trampas ya pagadas
+- **De a dos, los números cambian de lado:** en la batalla el lado 0 es la izquierda, que es la orilla **baja** (`polo(1)`); en la plaza el 0 es la orilla **alta** (`polo(0)`). `finDuelo` siempre recibe 0 alta, 1 baja.
+- En la plaza de a dos, quien habla primero llevaba ventaja: por eso el orden es 1‑2‑2‑1 y se sortea quién empieza. «Señalar» no está en ese mazo porque la plaza se partía casi siempre. `pruebas/duelo.mjs` lo vigila.
+- Android guarda la lámina con el puente `PolArchivo` (`Archivo.java`), sin permisos desde Android 10; en versiones anteriores pide hacer una captura.
 - **La luz dibuja cada escena dos veces:** `dib(g)` corre sobre el color y sobre la ficha de materiales. No puede cambiar el estado del juego. Antes de pintar algo a otra distancia o de otro material, llama a `capa(g, distancia, material)`; en un lienzo normal no hace nada.
 - En la ficha no entran degradados, tramas ni nada con `globalAlpha` menor que 0,99. La cara en sombra se reconoce porque su color sale de `oscuro()`.
 - El navegador sin GPU rechaza la luz en automático; para probarla aquí hay que poner `G.aj.luz='alta'` (lo hace `pruebas/luz.mjs`).

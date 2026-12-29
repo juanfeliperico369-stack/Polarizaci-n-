@@ -18,6 +18,7 @@ description: Trabajar en Polarización (repositorio Polarizaci-n-), juego de his
 - **Un canal nuevo:** `CANAL` en `tools/build.mjs`.
 
 - **Luz:** lo nuevo que se dibuje en una escena lleva antes `capa(g, distancia, material)` y va dentro de `paisaje()` o de `Luz.pinta()`. Siempre debe verse bien con la luz apagada. Tabla de recursos: `docs/ARTE.md`.
+- **Dos jugadores, clima y reto:** reglas en `BatallaJuego` y `PlazaJuego`, pantallas en `src/duelo.js`. Si cambias una tropa, una palabra o un clima, mira `node pruebas/duelo.mjs`: ninguna orilla puede llevar ventaja.
 
 ## Tono
 La Silla habla corto y seco, en segunda persona. Humor sin burlarse de los muertos. Ninguna persona viva, partido ni marca. Nunca decirle al jugador qué pensar: mostrarle lo que costó.

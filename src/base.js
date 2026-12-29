@@ -19,7 +19,7 @@ const NUEVO=()=>({v:1,idioma:null,creada:Date.now(),
   aj:{musica:.5,efectos:.7,texto:1,contraste:false,calma:false,daltonico:0,lector:false,autobatalla:false,vibrar:true,zurdo:false,ritmo:1,avisar:true,luz:'auto'},
   perfil:{xp:0,sellos:0,todo:false,mios:{},puesto:{tinta:'imprenta',silla:'piedra',bandera:'corte',marco:'recto'},logros:{},cuaderno:{}},
   cam:{nivel:1,ras:{u:0,d:0,p:0,f:0,v:0,m:0},marcas:{},hecho:{},final:null,vueltas:0},
-  ciudad:null,mundo:null,cronicas:[],stats:{batallas:0,parlamentos:0,plazas:0,muertes:0,rescates:0,unidos:0,encendidos:0}});
+  ciudad:null,mundo:null,reto:{ult:0,est:0,racha:0,mejor:0},duelos:{a:0,b:0,paz:0},cronicas:[],stats:{batallas:0,parlamentos:0,plazas:0,muertes:0,rescates:0,unidos:0,encendidos:0}});
 const CLAVE='polarizacion.v1'; let G=NUEVO(), sinDisco=false;
 function fusion(b,g){for(const k in b)if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&g[k]&&typeof g[k]==='object')fusion(b[k],g[k]);else if(!(k in g))g[k]=b[k];return g}
 function cargar(){try{const t=localStorage.getItem(CLAVE)||localStorage.getItem(CLAVE+'.copia');if(t){const g=JSON.parse(t);if(g&&g.v===1)G=fusion(NUEVO(),g)}}catch(e){sinDisco=true}}

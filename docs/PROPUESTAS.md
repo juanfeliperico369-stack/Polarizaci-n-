@@ -12,10 +12,10 @@ Después del fin que te tocó en El Mundo, bajas a caminarlo. Supervivencia con 
 ## 2. Mejoras para la 1.x
 | Idea | Por qué | Esfuerzo |
 |---|---|---|
-| Compartir una crónica como imagen | Es la mejor publicidad | Bajo |
+| ✅ Compartir una crónica como imagen (1.4.0) | Es la mejor publicidad | Bajo |
 | Editor de naciones y de banderas | Cada jugador inventa su país | Medio |
-| Dos jugadores en el mismo aparato, uno por orilla | El tema lo pide | Medio |
-| Reto diario con la misma semilla para todos, sin servidor | Da de qué hablar | Bajo |
+| ✅ Dos jugadores en el mismo aparato, uno por orilla (1.4.0) | El tema lo pide | Medio |
+| ✅ Reto diario (1.4.0) con la misma semilla para todos, sin servidor | Da de qué hablar | Bajo |
 | Hoja para profesores | Abre los colegios | Bajo |
 | Logros de Steam y guardado en su nube | Lo espera ese público | Medio |
 

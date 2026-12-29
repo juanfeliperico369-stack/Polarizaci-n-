@@ -76,11 +76,14 @@ button:active{transform:translateY(2px)}button:disabled{cursor:default}
 /* juegos */
 .juego,.encima{display:flex;flex-direction:column}.encima{position:fixed;inset:0;z-index:30;background:var(--tinta);padding:var(--st) var(--sr) 0 var(--sl)}
 .obj{position:absolute;left:0;top:0;right:0;padding:.45rem .7rem;display:flex;flex-wrap:wrap;gap:.1rem .9rem;background:rgba(8,6,12,.82);color:#fff;font-size:.92rem;font-variant-numeric:tabular-nums;pointer-events:none}.obj:empty{display:none}.obj b{font-weight:800}
-.ordenes~.obj,.zona>.obj:has(+.ordenes){top:36px}
+.obj.baja,.ordenes~.obj,.zona>.obj:has(+.ordenes){top:36px}
 .dicho{position:absolute;left:1rem;right:1rem;bottom:112px;text-align:center;font:900 1.5rem/1 var(--tit);color:#fff;text-shadow:0 2px 0 #0c0a10,0 0 8px #0c0a10;pointer-events:none}
 .mano{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 6px calc(6px + var(--sb));background:var(--tinta)}
 .carta{background:var(--papel);color:var(--tinta);min-height:96px;padding:.4rem .4rem .5rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;justify-content:flex-start;gap:.15rem}
 .carta b{font:900 1.2rem/1 var(--tit)}.carta small{font-size:.74rem;line-height:1.2}.carta.sel{background:var(--ac);color:#0c0a10}.carta i{font-style:normal;margin-top:auto}
+.mano.duo{grid-template-columns:1fr 1fr!important;gap:10px;justify-content:stretch}.duo .lado{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-top:5px solid var(--c);padding-top:4px}.duo .tropa{min-height:66px;padding:.2rem}.duo .tropa canvas{width:62px;height:46px}.duo .chip{min-height:46px;padding:.2rem .3rem;font-size:.92rem;line-height:1.05;box-shadow:none;border:2px solid var(--c)}.parla.dada{background:var(--c);color:#0c0a10}
+.turno{background:var(--c);color:#0c0a10;padding:0 .5rem}.marcador{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}.chip.nuevo{background:var(--ac,#ffd23f);color:#0c0a10}.lamina{width:100%;max-height:62vh;object-fit:contain;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+@media(min-width:760px){.duo .lado{grid-template-columns:repeat(4,1fr)}.duo .chip{grid-column:span 2}}
 .tropa canvas{width:72px;height:60px;filter:var(--filtro)}.tropa{min-height:104px;justify-content:space-between}.tropa small{font-size:.9rem;font-weight:800}.tropa b{font-size:1.05rem}
 .ordenes{position:absolute;right:.5rem;bottom:1.6rem;display:flex;gap:.4rem}.zurdo .ordenes{right:auto;left:.5rem}
 .recs{position:absolute;left:.4rem;top:4.1rem;display:flex;flex-direction:column;gap:.25rem;pointer-events:none}

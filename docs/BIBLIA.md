@@ -27,6 +27,16 @@ Diez épocas de diez niveles: 20 de decretos, 20 de obra, 30 de plaza (10 de gan
 | **Obra** | Dos orillas, cinco edificios y un puente | Si una orilla crece más que la otra, todo rinde menos |
 | **Batalla** | Tres filas, cuatro tropas por época, avanzar o cubrirse | Rescatar heridos de los dos lados permite parlamentar y ganar sin más muertos |
 
+**Clima de las batallas** (igual para los dos lados): la lluvia frena a los que embisten y al apoyo; la niebla recorta la vista de los que tiran de lejos; la nieve frena a todos y los heridos aguantan menos; el viento hace más lenta la puntería. En la campaña lo fija el nivel (`CLIMA_N`).
+
+### Dos jugadores
+Un aparato, una orilla para cada quien. **Puede ganar uno, pueden ganar los dos y pueden perder los dos.**
+- **Batalla:** cada uno toca su mitad. Con tres rescates, al menos uno del otro lado, se ofrece tregua; si el otro acepta, ganan los dos. Quien la ofrece puede echarse atrás.
+- **Plaza:** siete palabras cada quien, en orden uno, dos, dos, uno. Gana quien junte más gente; con polarización 10 o menos ganan los dos y con 82 o más pierden los dos.
+
+### Reto del día
+Sale de la fecha del aparato: es el mismo para todos, sin servidor. Guarda la mejor marca del día y los días seguidos.
+
 ### El Mundo
 914 provincias reales de 183 países y nueve momentos: 117, 1279, 1530, 1819, 1914, 1936, 1962, 2026 y 2077. Se escoge cualquier nación. Hay provincias, tropas, fomento, escuelas, fuertes, impuestos, discursos, diplomacia, comercio, alianzas, cinco ramas de avances, cinco **obras grandes** de tres pasos (camino, hospital, libros, fuertes y memoria), 40 dilemas y una crónica. La **sesión** de discurso da fuerza y sube la polarización; un país muy polarizado se parte y nace otro en el mapa. El **reloj del fin** corre para todos y trae uno de **seis fines del mundo**: la peste, el Anunciado, la Grande, la sed, los Quietos o la visita. Se puede terminar por conquista, por concordia, por unión o por caída, y seguir jugando.
 
@@ -39,7 +49,7 @@ Una ciudad que crece sola, hasta doce horas mientras no estás. El consejo puede
 Cualquiera de los cuatro juegos, en cualquier época y con tres dificultades. Cada una sale distinta.
 
 ## 4. Progreso
-Se empieza de cero y se termina con todo. Diez rangos, 25 logros, sellos que se ganan jugando, y el Taller: diez tintas, sillas, banderas y ocho marcos. **Nada del Taller da ventaja, y todo se puede ganar jugando.** Quien compra «todo abierto» salta a donde quiera; el camino le sigue mostrando por dónde va la historia. El Cuaderno guarda 30 hechos reales, tres por época.
+Se empieza de cero y se termina con todo. Diez rangos, 27 logros, sellos que se ganan jugando, y el Taller: diez tintas, sillas, banderas y ocho marcos. **Nada del Taller da ventaja, y todo se puede ganar jugando.** Quien compra «todo abierto» salta a donde quiera; el camino le sigue mostrando por dónde va la historia. El Cuaderno guarda 30 hechos reales, tres por época.
 
 ## 5. Reglas que no se rompen
 1. Un solo archivo HTML, sin internet ni librerías.

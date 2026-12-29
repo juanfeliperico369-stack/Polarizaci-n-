@@ -56,6 +56,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
         s.setSupportZoom(false);
+        web.addJavascriptInterface(new Archivo(this), "PolArchivo");
         puentes();
         // La WebView solo muestra el juego; una dirección https (donar, página oficial) se abre en el navegador
         web.setWebViewClient(new WebViewClient() {
