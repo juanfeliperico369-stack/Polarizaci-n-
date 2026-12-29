@@ -30,3 +30,6 @@ Versión **1.4.0** (29‑dic‑2026): el juego está completo y se puede jugar d
 8. ✅ Dos jugadores, reto del día, clima, láminas para compartir y retratos con gesto (1.4.0).
 9. ⏳ Editor de naciones y banderas, y hoja para profesores (`PROPUESTAS.md`).
 10. ⏳ Prueba cerrada en Google Play y salida escalonada (`LANZAMIENTO.md`).
+
+## Puente entre las historias (29‑dic)
+Pedido del autor: conectar los universos sin que ninguna historia dependa de otra. Estado: **En proceso**. Las reglas, el mapa y el texto propuesto para este juego están en `PUENTE.md`; falta que el autor lo apruebe para ponerlo.
