@@ -30,7 +30,7 @@ func ventana(dir, casa string) bool {
 	}
 	ancho, alto := min(1280*escala/96, medir(0)*92/100), min(820*escala/96, medir(1)*86/100)
 	if enBarra {
-		ancho, alto = min(760*escala/96, medir(0)*60/100), 150*escala/96
+		ancho, alto = min(860*escala/96, medir(0)*70/100), 126*escala/96
 	}
 	w := webview2.NewWithOptions(webview2.WebViewOptions{AutoFocus: true, DataPath: filepath.Join(casa, "ventana"),
 		WindowOptions: webview2.WindowOptions{Title: titulo, Width: ancho, Height: alto, IconId: 1, Center: true}})
@@ -65,12 +65,19 @@ func ventana(dir, casa string) bool {
 		}
 		llena = !llena
 	}
+	if enBarra {
+		moverVentana = func() {
+			user32.NewProc("ReleaseCapture").Call()
+			user32.NewProc("PostMessageW").Call(h, 0xA1, 2, 0) // como si se tomara de la barra de título
+		}
+	}
 	w.Bind("polPuente", func(m string) { w.Dispatch(func() { atender(m, completa, func() { w.Dispatch(w.Destroy) }) }) })
 	w.Init(puente("window.polPuente(m)"))
 	if enBarra {
 		var libre [4]int32
 		user32.NewProc("SystemParametersInfoW").Call(0x30, 0, uintptr(unsafe.Pointer(&libre)), 0) // lo que deja libre la barra de tareas
-		estilar.Call(h, ^uintptr(19), 0x88)                           // ventana de herramienta y siempre encima
+		estilar.Call(h, estilo, 0x90000000)                                                       // sin marco: la tira se ve parte de la barra de tareas
+		estilar.Call(h, ^uintptr(19), 0x88)                                                       // ventana de herramienta y siempre encima
 		x, y := libre[2]-int32(ancho)-int32(12*escala/96), libre[3]-int32(alto)
 		user32.NewProc("SetWindowPos").Call(h, ^uintptr(0), uintptr(x), uintptr(y), uintptr(ancho), uintptr(alto), 0x20)
 	} else {

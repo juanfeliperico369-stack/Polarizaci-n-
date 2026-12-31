@@ -43,7 +43,7 @@ Sale de la fecha del aparato: es el mismo para todos, sin servidor. Guarda la me
 Los momentos históricos son una simplificación: las fronteras de hoy se agrupan para parecerse a las de cada época.
 
 ### La Capital
-Una ciudad que crece sola, hasta doce horas mientras no estás. El consejo puede construir por ti. En el computador cabe en una tira delgada: el **modo barra**.
+Una ciudad que crece sola, hasta doce horas mientras no estás. El consejo puede construir por ti. En el computador cabe en una tira delgada: el **modo barra**. **La Guardia** pelea sola oleadas que no se acaban, también desde la notificación en Android; ganar hablando paga una vez y media.
 
 ### Partidas sueltas
 Cualquiera de los cuatro juegos, en cualquier época y con tres dificultades. Cada una sale distinta.
@@ -62,3 +62,9 @@ Se empieza de cero y se termina con todo. Diez rangos, 27 logros, sellos que se 
 ## 6. Pendiente conocido
 - Faltan países muy pequeños (Singapur, Baréin): sus provincias no se verían.
 - La historia está en los nueve idiomas, pero ningún hablante nativo la ha revisado.
+
+## Desde la 2.0.0
+- **Órdenes y humo:** en la batalla se manda a un grupo a un punto exacto. El humo cuesta 3, dura cinco segundos y medio y nadie apunta a través de él. Los cráteres sirven de refugio.
+- **La mesa:** al parlamentar se escoge una de tres frases. «Vengan por sus heridos» sirve si rescataste al menos a dos de ellos; «Ya no pueden ganar», si están cansados; «Leamos los nombres», si no mataste más de los que perdiste o hubo pocos muertos. Si los hechos no la respaldan, te cuesta ánimo y un rescate más.
+- **El acuerdo se recuerda** en la siguiente batalla de la campaña: menos rabia al frente, más energía al empezar o un rescate menos para hablar.
+- **El 3D es la vista, no las reglas:** el mismo nivel se gana igual en plano. Detalle: `VISUAL-3D.md` y `CONTROLES.md`.

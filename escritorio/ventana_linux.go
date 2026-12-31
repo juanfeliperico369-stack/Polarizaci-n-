@@ -94,7 +94,7 @@ func ventana(dir, _ string) (bien bool) {
 	if enBarra {
 		var encima func(uintptr, bool)
 		f(&encima, gtk, "gtk_window_set_keep_above")
-		tam(v, 760, 118)
+		tam(v, 860, 126)
 		encima(v, true)
 	} else {
 		tam(v, 1280, 820)

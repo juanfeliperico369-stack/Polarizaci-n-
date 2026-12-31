@@ -1,7 +1,7 @@
 // Arma el juego en un solo HTML por canal: dist/web, dist/tienda, dist/premium, dist/pc. Uso: node tools/build.mjs [canal]
 import fs from 'node:fs';import {createHash} from 'node:crypto';import path from 'node:path';import vm from 'node:vm';
 const R=path.resolve(import.meta.dirname,'..');process.chdir(R);const lee=f=>fs.readFileSync(f,'utf8');
-export const ORDEN=['base','textos-ui','epocas','historia-1','historia-2','dilemas','dibujo','luz','sonido','plaza','batalla','ciudad','mapa','mundo-datos','mundo','mundo-ui','decretos','taller','campana','pantallas','duelo','arranque'];
+export const ORDEN=['base','textos-ui','epocas','historia-1','historia-2','dilemas','dibujo','luz','papel','sonido','mando','plaza','batalla','ciudad','mapa','mundo-datos','mundo','mundo-ui','decretos','taller','campana','pantallas','guardia','duelo','arranque'];
 const V=JSON.parse(lee('package.json')).version,conf=JSON.parse(lee('publicar.json'));
 const f64=f=>fs.readFileSync('src/letras/'+f).toString('base64'),cara=(n,f,p,u)=>`@font-face{font-family:${n};src:url(data:font/woff2;base64,${f64(f)}) format('woff2');font-weight:${p};font-display:swap;unicode-range:${u}}`;
 const LAT='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212',CIR='U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116';

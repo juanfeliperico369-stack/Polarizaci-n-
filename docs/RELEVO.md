@@ -1,6 +1,6 @@
 # Relevo · Polarización
 
-> **Entrega de cierre de la sección de apoyo (29‑dic‑2026):** `entrega/ENTREGA-1.4.0.md`. Qué se hizo, cómo verificarlo y qué falta.
+> **Esta sección es la IA central del proyecto** (el autor, 30‑dic‑2026). Lo último: `docs/REPORTE-COMPLETO.md`. La entrega anterior: `entrega/ENTREGA-1.4.0.md`.
 
 ## Prompt para la IA que sigue
 *Copia desde aquí.*
@@ -20,7 +20,9 @@
 >
 > **Al terminar:** estados en `PLAN-VIVO.md` y `PEDIDOS.md`, una línea en `BITACORA.md`, `node tools/historia.mjs` si tocaste la historia, y este relevo al día.
 
-## Estado: 1.4.0, 29‑dic‑2026
+## Estado: 2.0.0, 31‑dic‑2026
+**Nuevo en la 2.0.0**, comprobado en Chromium con GPU simulada: el 3D, los controles, la mesa, la guardia y lo que la notificación le devuelve al juego. Sin probar en aparatos reales. Detalle en `REPORTE-COMPLETO.md`.
+
 **Funciona y se comprobó en Chromium:** las 24 pantallas en celular y computador, sin errores, en los nueve idiomas (con la historia traducida, sin frases sin traducir y sin textos que se salgan); las nueve partidas de El Mundo durante 120 turnos; guardar y seguir; la pantalla de anuncio; el modo barra en el navegador; hasta 17 ms por cuadro con el procesador frenado cuatro veces.
 
 **La luz (1.3.0)** se comprobó con una GPU simulada: los sombreadores compilan, las pantallas se ven y, sin GPU, vuelve el dibujo plano. La velocidad en una GPU de celular no se ha medido.
@@ -40,6 +42,9 @@
 | `src/dilemas.js` | Los 40 dilemas de El Mundo |
 | `src/dibujo.js` | Escenas, retratos, sillas, banderas |
 | `src/luz.js` | La luz en WebGL: `paisaje()` para una escena, `Luz.pinta()` para lo demás, `Luz.globo()` y `Luz.mapa()` |
+| `src/papel.js` | El mundo 3D: `Papel` (GPU), `Maqueta` (una escena), `gestos`, `cartaAlMundo`, láminas de recortes |
+| `src/mando.js` | Teclas que se reasignan, control de consola y la pantalla de controles |
+| `src/guardia.js` | La Guardia, el modo barra y `Segundo` (la notificación de Android) |
 | `src/duelo.js` | Dos jugadores, reto del día y láminas (`verLamina`) |
 | `src/plaza.js`, `decretos.js`, `ciudad.js`, `batalla.js` | Los cuatro juegos |
 | `src/mapa.js` | Generado por `tools/mapa.mjs`. No se edita |
@@ -49,9 +54,15 @@
 
 **Canales:** `web` y `pc` (gratis, todo abierto), `premium` (de pago, todo abierto) y `tienda` (Google Play: anuncios y compras).
 
-**Puentes:** Android usa `PolNativo` (`anuncio`, `comprar`, `restaurar`, `preparar`, `privacidad`) y le contesta a `PolTrasAnuncio`, `PolTienda`, `PolAtras` y `PolBordes`. El escritorio usa `polBarra`; la página con `#barra` es la tira.
+**Puentes:** Android usa `PolNativo` (`anuncio`, `comprar`, `restaurar`, `preparar`, `privacidad`) y le contesta a `PolTrasAnuncio`, `PolTienda`, `PolAtras` y `PolBordes`. El escritorio usa `polBarra`; la página con `#barra` es la tira, que se mueve con `polMueve` (solo Windows) y se cierra con `polCierra`. La notificación usa `PolSegundo` (`activar`, `sale`, `vuelve`; `Segundo.java`) y avisa con `PolVuelve`.
 
 ## Trampas ya pagadas
+- **Hay un solo lienzo 3D** (`Papel.cv`) y una sola `Maqueta` viva: crear otra suelta la anterior. El lienzo 2D va encima y tiene que limpiarse a transparente.
+- `piso()` en JavaScript y el sombreador `suelo` calculan los cráteres por separado: si cambias uno, cambia el otro. Los cráteres se juntan con el máximo, no se suman; sumados levantaban torres.
+- Una carta que se arrastra no se puede volver a crear a mitad del gesto: en la plaza, mientras se apunta, se llama `pinta(true)`.
+- En las tropas, `u.f` (la fila) ya no es entera: compara con `Math.round(u.f)`.
+- Los eventos `j.ev` de la batalla los consume la vista; la barra los vacía.
+- Un permiso o un receptor nuevo de Android va en los dos manifiestos.
 - **De a dos, los números cambian de lado:** en la batalla el lado 0 es la izquierda, que es la orilla **baja** (`polo(1)`); en la plaza el 0 es la orilla **alta** (`polo(0)`). `finDuelo` siempre recibe 0 alta, 1 baja.
 - En la plaza de a dos, quien habla primero llevaba ventaja: por eso el orden es 1‑2‑2‑1 y se sortea quién empieza. «Señalar» no está en ese mazo porque la plaza se partía casi siempre. `pruebas/duelo.mjs` lo vigila.
 - Android guarda la lámina con el puente `PolArchivo` (`Archivo.java`), sin permisos desde Android 10; en versiones anteriores pide hacer una captura.

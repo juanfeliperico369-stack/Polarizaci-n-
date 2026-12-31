@@ -32,3 +32,17 @@
 
 ## El nombre
 No encontramos un juego llamado exactamente «Polarización». En Steam hay parecidos: [Polarize](https://store.steampowered.com/app/2237510), [Polarity](https://store.steampowered.com/app/315430) y [Polaria](https://store.steampowered.com/app/4036470). **Esto no es una búsqueda de marca:** falta hacerla en la SIC, EUIPO y USPTO, en las clases 9 y 41.
+
+## Cómo se juegan de verdad (30‑dic‑2026)
+**Qué se miró:** capturas subidas por jugadores a la comunidad de Steam, fotogramas de los videos de cada página de Steam y capturas de Google Play. Se usaron solo para mirar; ninguna entró al proyecto. **Qué no:** los videos de YouTube, porque pidió verificación y no se saltó.
+
+| Juego | Lo que se ve jugando | Lo que tomamos |
+|---|---|---|
+| [Defilade](https://store.steampowered.com/app/5246700) | Los cráteres se quedan, el humo tapa, arrastrar a un herido deja rastro; cámara alta en ángulo | Cráteres que protegen, humo, camilleros con rastro |
+| [Bad North](https://store.steampowered.com/app/688420) | Una isla en miniatura; el tiempo se frena al dar la orden | La maqueta y el trazo |
+| [Age of History 3](https://store.steampowered.com/app/2772750) | Paneles muy llenos; jugadores que no encuentran su país o no pueden mover varios ejércitos | Abrir cerca de tu capital, tecla H, arrastrar el ejército |
+| [Task Bar Hero](https://store.steampowered.com/app/3678970) y [Taskbar Legends](https://store.steampowered.com/app/4904570) | Una tira mínima con un grupo que camina y pelea solo | La Guardia, con decisiones y rescates en vez de cofres |
+| [Tiny Pasture](https://store.steampowered.com/app/3167550) | Compañía tranquila sobre el escritorio | Que la tira se pueda ignorar sin castigo |
+| [The Bonfire 2](https://store.steampowered.com/app/1155880) | Aldea en ángulo, de día y de noche | La ciudad con noche y ventanas |
+| [Hearts of Iron IV](https://store.steampowered.com/app/394360), [Victoria 3](https://store.steampowered.com/app/529340), [Age of Empires IV](https://store.steampowered.com/app/1466860) | Profundidad detrás de muchos menús | Una sola gramática de gestos |
+| [Era de la modernidad 2](https://play.google.com/store/apps/details?id=com.oxiwyle.modernage2) | Los paneles tapan el mapa | El mapa siempre a la vista |

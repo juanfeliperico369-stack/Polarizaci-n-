@@ -3,7 +3,7 @@
 > El plan cambia: se puede volver a una fase cuando haga falta. Estados: ✅ Completado · 🔄 En proceso · ⏳ Pendiente · ❌ No completado · 👤 Del autor.
 
 ## Dónde vamos
-Versión **1.4.0** (29‑dic‑2026): el juego está completo y se puede jugar de principio a fin. Falta que el autor lo juegue y probarlo en aparatos de verdad.
+Versión **2.0.0** (31‑dic‑2026): el juego está completo y se puede jugar de principio a fin. Falta que el autor lo juegue y probarlo en aparatos de verdad.
 
 ## Las diez fases
 | # | Fase | Qué cubre | Estado |
@@ -16,7 +16,7 @@ Versión **1.4.0** (29‑dic‑2026): el juego está completo y se puede jugar d
 | 6 | Tercer desarrollo | Instaladores, tiendas, página, historia en los nueve idiomas | ✅ · 👤 ⏳ tiendas |
 | 7 | Detalles | Sonidos, huevos de pascua, textos, animaciones finas | ⏳ con lo que diga el autor |
 | 8 | Optimización | Hasta 17 ms por cuadro con el procesador frenado cuatro veces | ✅ en Chromium · ⏳ en teléfonos modestos |
-| 9 | Reimaginar | Rediseñar lo que aburra o no se entienda después de las primeras partidas reales | ⏳ |
+| 9 | Reimaginar | Mundo 3D, controles nuevos y juego de fondo (2.0.0); después, lo que digan las primeras partidas reales | 🔄 |
 | 10 | Estabilización total | Auditoría con `PROMPT-AUDITORIA.md`, corregir, volver a estabilizar y pasar al repositorio privado | ⏳ |
 
 ## Lo que sigue, en orden
@@ -30,3 +30,7 @@ Versión **1.4.0** (29‑dic‑2026): el juego está completo y se puede jugar d
 8. ✅ Dos jugadores, reto del día, clima, láminas para compartir y retratos con gesto (1.4.0).
 9. ⏳ Editor de naciones y banderas, y hoja para profesores (`PROPUESTAS.md`).
 10. ⏳ Prueba cerrada en Google Play y salida escalonada (`LANZAMIENTO.md`).
+11. ✅ Plaza, batalla y ciudad en 3D, controles nuevos, «La mesa» y La Guardia (2.0.0).
+12. 👤 Probar la notificación en Android y la tira en Windows.
+13. ⏳ Llevar el teatro de papel a las viñetas, los decretos y las batallas del mapa, si al autor le gusta.
+14. ⏳ Que el control de consola maneje también El Mundo.

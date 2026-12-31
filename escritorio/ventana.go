@@ -1,7 +1,7 @@
 package main
 
 // Lo común de la ventana propia: el puente con la página, el seguro y la prueba automática.
-// La página solo puede pedir tres cosas: abrir una dirección https, abrir el modo barra y la pantalla completa.
+// La página solo puede pedir cinco cosas: abrir una dirección https, abrir el modo barra, moverlo, cerrarlo y la pantalla completa.
 // El seguro: la primera vez se anota que la ventana va a abrir. Si el sistema la tumba antes de cargar, la vez siguiente se usa el navegador.
 
 import (
@@ -13,6 +13,8 @@ import (
 )
 
 const titulo = "Polarización"
+
+var moverVentana func() // solo donde la tira no tiene marco: se arrastra desde el juego
 
 var marca string // archivo del seguro: «0» intentó y no cargó, «1» ya funciona
 
@@ -27,7 +29,7 @@ func segura(casa string) bool {
 
 // Se pone antes de que cargue la página; ENVIAR es la forma de hablar de cada sistema
 const puenteJS = `(function(){var p=function(m){try{ENVIAR}catch(e){}};
-window.polBarra=function(){p('b')};
+window.polBarra=function(){p('b')};window.polCierra=function(){p('c')};MUEVE
 window.open=function(u){p('a'+u);return null};
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target=_blank]');if(a){e.preventDefault();p('a'+a.href)}},true);
 document.addEventListener('keydown',function(e){if(e.key==='F11'){e.preventDefault();p('f')}},true);
@@ -41,6 +43,11 @@ func puente(enviar string) string {
 	if os.Getenv("POL_PRUEBA") != "" {
 		pr = pruebaJS
 	}
+	mu := ""
+	if moverVentana != nil {
+		mu = "window.polMueve=function(){p('m')};"
+	}
+	puenteJS := strings.Replace(puenteJS, "MUEVE", mu, 1)
 	return strings.Replace(strings.Replace(puenteJS, "ENVIAR", enviar, 1), "PRUEBA", pr, 1)
 }
 
@@ -57,6 +64,14 @@ func atender(m string, completa, cerrar func()) {
 	case 'b': // abre la tira de La Capital en otra ventana del mismo programa
 		if yo, err := os.Executable(); err == nil && !enBarra {
 			exec.Command(yo, "--barra").Start()
+		}
+	case 'c':
+		if enBarra {
+			cerrar()
+		}
+	case 'm':
+		if moverVentana != nil {
+			moverVentana()
 		}
 	case 'l':
 		os.WriteFile(marca, []byte("1"), 0o600)

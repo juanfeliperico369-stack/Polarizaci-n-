@@ -106,7 +106,7 @@ func ventana(dir, casa string) (bien bool) {
 	g.Send(sel("addUserScript:"), clase("WKUserScript").Send(sel("alloc")).Send(sel("initWithSource:injectionTime:forMainFrameOnly:"), texto(puente("window.webkit.messageHandlers.polarizacion.postMessage(m)")), 0, true))
 	r, minimo := cuadro{Tam: punto{1280, 820}}, punto{360, 560}
 	if enBarra {
-		r, minimo = cuadro{Tam: punto{760, 118}}, punto{360, 100}
+		r, minimo = cuadro{Tam: punto{860, 126}}, punto{360, 100}
 	}
 	v = clase("NSWindow").Send(sel("alloc")).Send(sel("initWithContentRect:styleMask:backing:defer:"), r, 15, 2, false)
 	v.Send(sel("setTitle:"), texto(titulo))

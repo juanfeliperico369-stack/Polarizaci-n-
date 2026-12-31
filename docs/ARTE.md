@@ -50,3 +50,6 @@ Botones de 44 px o más, una sola acción amarilla por pantalla, textos cortos. 
 
 ## Lo que falta pulir
 Clima en el mapa de El Mundo. Desde la 1.4.0 los retratos hablan, respiran y fruncen el ceño (`GESTO`), los soldados caminan con rodillas y las batallas tienen lluvia, niebla, nieve y viento dibujados en tinta.
+
+## El mundo 3D (desde la 2.0.0)
+La plaza, la batalla y la ciudad son una maqueta de papel sobre una mesa con un mapa. Reglas, tabla de decisiones y biblia visual: `VISUAL-3D.md`. En esas tres pantallas la tabla de arriba describe la vista plana de respaldo.

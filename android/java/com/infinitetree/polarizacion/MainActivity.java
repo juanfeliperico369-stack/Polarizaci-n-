@@ -16,7 +16,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
-/** POLARIZACIÓN: una WebView con el juego (assets/index.html). No pide internet ni ningún permiso de datos. */
+/** POLARIZACIÓN: una WebView con el juego (assets/index.html). No pide internet ni ningún permiso de datos; las notificaciones, solo si quien juega las activa. */
 public class MainActivity extends Activity {
     WebView web;
     FrameLayout raiz;
@@ -57,6 +57,7 @@ public class MainActivity extends Activity {
         s.setTextZoom(100);
         s.setSupportZoom(false);
         web.addJavascriptInterface(new Archivo(this), "PolArchivo");
+        web.addJavascriptInterface(new PolSegundo(this), "PolSegundo");
         puentes();
         // La WebView solo muestra el juego; una dirección https (donar, página oficial) se abre en el navegador
         web.setWebViewClient(new WebViewClient() {
@@ -121,7 +122,7 @@ public class MainActivity extends Activity {
     public void onBackPressed() { web.evaluateJavascript("window.PolAtras ? PolAtras() : false", v -> { if (!"true".equals(v)) finish(); }); }
 
     @Override
-    protected void onResume() { super.onResume(); web.onResume(); pantallaCompleta(); }
+    protected void onResume() { super.onResume(); web.onResume(); web.evaluateJavascript("window.PolVuelve&&PolVuelve()", null); pantallaCompleta(); }
 
     @Override
     protected void onPause() { web.evaluateJavascript("window.dispatchEvent(new Event('pagehide'))", null); web.onPause(); super.onPause(); }

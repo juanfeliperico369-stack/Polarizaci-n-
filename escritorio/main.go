@@ -85,7 +85,7 @@ func main() {
 	if len(os.Args) > 1 && os.Args[1] == "--barra" { // La Capital en una tira delgada, siempre a la vista
 		enBarra = true
 		dir += "#barra"
-		tam = "--window-size=760,150"
+		tam = "--window-size=860,160"
 		os.Args = append(os.Args[:1], os.Args[2:]...)
 	}
 	if os.Getenv("POL_NAVEGADOR") == "" && segura(casa) && ventana(dir, casa) {

@@ -18,6 +18,8 @@ description: Trabajar en Polarización (repositorio Polarizaci-n-), juego de his
 - **Un canal nuevo:** `CANAL` en `tools/build.mjs`.
 
 - **Luz:** lo nuevo que se dibuje en una escena lleva antes `capa(g, distancia, material)` y va dentro de `paisaje()` o de `Luz.pinta()`. Siempre debe verse bien con la luz apagada. Tabla de recursos: `docs/ARTE.md`.
+- **3D:** una escena es una `Maqueta` (`src/papel.js`); lo que se mueve se pone cada cuadro con `pon()`. Toda pantalla 3D conserva su vista plana y los mismos controles. Comprueba con `npm run prueba:maqueta`. Reglas de estilo: `docs/VISUAL-3D.md`.
+- **Un control nuevo:** acción en `TECLAS` (`src/mando.js`), su botón en pantalla y su línea en `docs/CONTROLES.md`. Ningún gesto puede ser la única forma de hacer algo.
 - **Dos jugadores, clima y reto:** reglas en `BatallaJuego` y `PlazaJuego`, pantallas en `src/duelo.js`. Si cambias una tropa, una palabra o un clima, mira `node pruebas/duelo.mjs`: ninguna orilla puede llevar ventaja.
 
 ## Tono
