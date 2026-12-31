@@ -1,6 +1,6 @@
 // Todo el proyecto en un solo HTML (dist/Polarizacion-TODO.html): el juego jugable, los documentos y el código, con buscador.
 import fs from 'node:fs';import {execFileSync} from 'node:child_process';import {armar} from './build.mjs';
-const V=JSON.parse(fs.readFileSync('package.json','utf8')).version,F=execFileSync('git',['ls-files','-co','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(f=>/\.(md|m?js|css|html|json|go|java|xml|sh|py|gradle|properties|pro|yml|webmanifest|mod|sum|txt)$|LICENSE$/.test(f)&&!/^\.agents|^\.claude\/skills\/(?!polarizacion)|src\/mapa\.js/.test(f)&&fs.existsSync(f));
+const V=JSON.parse(fs.readFileSync('package.json','utf8')).version,F=execFileSync('git',['ls-files','-co','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(f=>/\.(md|m?js|css|html|json|go|java|xml|sh|py|gradle|properties|pro|yml|webmanifest|mod|sum|txt)$|LICENSE$/.test(f)&&!/^\.agents|^entrega\/.*html$|^\.claude\/skills\/(?!polarizacion)|src\/mapa\.js/.test(f)&&fs.existsSync(f));
 const pr=f=>f==='README.md'?0:/^docs\/(RELEVO|PLAN|REPORTE|BIBLIA|HISTORIA\.)/.test(f)?1:/^docs\/.*md$/.test(f)?2:/\.md$|LICENSE/.test(f)?3:/^src/.test(f)?4:5;F.sort((a,b)=>pr(a)-pr(b)||a.localeCompare(b));
 const D={v:V,f:F.map(f=>[f,fs.readFileSync(f,'utf8')])},b64=Buffer.from(armar('web')).toString('base64');
 const h=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Polarización, el proyecto entero</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
