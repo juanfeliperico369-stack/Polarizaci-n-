@@ -1,0 +1,30 @@
+// Simulación Monte Carlo del negocio: 24 meses, 20 000 escenarios por plan. Uso: node tools/simulacion.mjs → docs/negocio/SIMULACION.md
+import fs from 'node:fs';
+let s=20261228;const R=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const tri=([a,m,b])=>{const u=R(),c=(m-a)/(b-a);return u<c?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))},lt=r=>Math.exp(tri(r.map(Math.log))),nor=()=>Math.sqrt(-2*Math.log(1-R()))*Math.cos(2*Math.PI*R());
+const N=20000,M=24,A={ // [mínimo, más probable, máximo]
+play:[[40,300,4000],'Instalaciones del primer mes en Google Play, sin publicidad pagada','Supuesto propio'],
+queda:[[.92,.96,1.01],'Instalaciones de un mes frente al anterior','Supuesto propio'],
+niveles:[[1.5,5,18],'Niveles que termina cada jugador, y por tanto anuncios que ve','Supuesto propio; de 100 personas, menos de 1 sigue al día 30 en un juego del medio (GameAnalytics 2026)'],
+ecpm:[[1,2.5,7],'US$ por cada mil anuncios, con público sobre todo de América Latina','Supuesto propio: en países de primer nivel los reportes hablan de 10 a 25; para la región no hallamos cifra pública'],
+llena:[[.4,.7,.92],'Parte de los anuncios que sí aparecen (hay quien juega sin internet)','Supuesto propio'],
+todo:[[.002,.008,.02],'Jugadores que compran «todo abierto» (US$ 5)','Supuesto propio'],
+objeto:[[.002,.006,.02],'Compras de un objeto suelto (US$ 0,99) por jugador','Supuesto propio'],
+otras:[[.03,.12,.3],'Epic, Microsoft, Amazon y GOG, como parte de lo que venda Steam','Supuesto propio'],
+dona:[[.5,8,80],'Donaciones al mes, US$','Supuesto propio'],
+steam:[[1,1,1],'Venta bruta en Steam en su vida: caso del medio US$ 900, con mucha dispersión','Entre los US$ 249 de mediana de todo lo publicado en 2025 y los US$ 1.728 de los juegos pagos de 2026']};
+const C={play:25,steam:100,dominio:30,marca:340,apple:99*2},plan={'A · Google Play y página web':{},'B · A + Steam y tiendas de computador':{pc:1},'C · B con comunidad activa':{pc:1,com:1},'D · C + iOS y DLC en el segundo año':{pc:1,com:1,dlc:1}};
+const q=(a,p)=>Float64Array.from(a).sort()[Math.min(a.length-1,Math.floor(a.length*p))],res={},F={};
+for(const k in plan){const E=plan[k],T=[],X=[],f=[0,0,0,0,0,0];for(let i=0;i<N;i++){const v=E.com?tri([1.2,2,4]):1;let I=lt(A.play[0])*v,J=0;const c=tri(A.queda[0]);for(let m=0;m<M;m++){J+=I;I*=c}
+  const niv=lt(A.niveles[0]),no=tri(A.todo[0]),x=[J*niv*(1-no)*tri(A.llena[0])*lt(A.ecpm[0])/1000,J*(no*5+tri(A.objeto[0])*.99)*.85,0,0,lt(A.dona[0])*M*(E.com?1.6:1),0];
+  let g=C.play+C.dominio+C.marca;if(E.pc){const b=900*v*Math.exp(1.7*nor());x[2]=b*.7*.88;x[3]=b*tri(A.otras[0])*.8;g+=C.steam}
+  if(E.dlc){x[5]=(x[1]+x[2]+x[3])*tri([.05,.25,.7])+J*.15*(no*5)*.85;g+=C.apple}
+  const t=x.reduce((a,b)=>a+b,0);T.push(t);X.push(t-g);x.forEach((y,j)=>f[j]+=y/N)}
+ res[k]={t:[.1,.5,.9].map(p=>q(T,p)),n:[.1,.5,.9].map(p=>q(X,p)),r:X.filter(y=>y>0).length/N,m:T.filter(y=>y>10000).length/N};F[k]=f}
+const u=x=>Math.round(x/(Math.abs(x)>=100?10:1)*1)*(Math.abs(x)>=100?10:1),$=x=>(x<0?'−':'')+Math.abs(u(x)).toString().replace(/\B(?=(\d{3})+$)/g,'.'),pc=x=>Math.round(x*100)+' %';
+let o=`# Simulación de ganancias\n\n> Sale de \`node tools/simulacion.mjs\`: ${N/1000} mil escenarios por plan, ${M} meses. **No es un pronóstico:** casi todos los supuestos son propios, porque el juego todavía no tiene jugadores. Cuando haya datos reales, se cambian arriba en el script y se vuelve a correr.\n\n**En una frase:** lo más probable es recuperar lo gastado y ganar poco; las cifras grandes existen, pero dependen de que mucha gente se entere del juego, no de meter más anuncios.\n\n## Resultado (US$, después de comisiones de las tiendas, antes de impuestos)\n\n| Plan | Ingresos en 24 meses: caso malo · medio · bueno | Queda después de gastos: malo · medio · bueno | Recupera lo gastado | Pasa de 10.000 |\n|---|---|---|---|---|\n`;
+for(const k in res){const r=res[k];o+=`| ${k} | ${r.t.map($).join(' · ')} | ${r.n.map($).join(' · ')} | ${pc(r.r)} | ${pc(r.m)} |\n`}
+o+=`\nMalo: 1 de cada 10 escenarios queda por debajo. Bueno: 1 de cada 10 queda por encima.\n\n## De dónde sale el dinero (promedio, US$)\n\n| Plan | Anuncios | Compras en Play | Steam | Otras tiendas | Donaciones | DLC e iOS |\n|---|---|---|---|---|---|---|\n`;for(const k in F)o+=`| ${k.slice(0,1)} | ${F[k].map($).join(' | ')} |\n`;
+o+=`\nEl promedio es mucho más alto que el caso del medio: unos pocos escenarios muy buenos lo suben.\n\n## Los supuestos\n\n| Qué | Mínimo · probable · máximo | De dónde sale |\n|---|---|---|\n`;for(const k in A)if(k!=='steam')o+=`| ${A[k][1]} | ${A[k][0].join(' · ').replace(/\./g,',')} | ${A[k][2]} |\n`;o+=`| ${A.steam[1]} | — | ${A.steam[2]} |\n`;
+o+=`\nGastos contados: cuenta de Google Play US$ 25 (una vez), Steam US$ 100 por juego, dominio US$ 15 al año, marca en Colombia para una clase (unos US$ 340 al cambio, por confirmar) y Apple US$ 99 al año en el plan D. No se cuenta el tiempo del autor.\n\n## Lo que enseñan los números\n\n1. **Cien niveles no son cien anuncios vistos.** La mayoría deja un juego gratis en los primeros días; el supuesto es de cinco. Por eso importa más el nivel 1 que el anuncio 100.\n2. **Un jugador que compra todo (US$ 5) vale lo mismo que uno que viera unos 1.700 anuncios** a la tarifa probable. El anuncio financia; la compra es el negocio.\n3. **La comunidad pesa más que otra tienda.** Duplicar a los que llegan duplica todas las filas.\n4. **Steam es una lotería con muchas boletas malas:** la mitad de los juegos no llega a mil dólares. Se entra porque cuesta poco y porque ahí vive este género.\n\n## Fuentes\n\n- Mediana de Steam 2025: [80 Level](https://80.lv/articles/analysts-report-drop-in-game-revenue-on-steam-despite-growing-number-of-releases) y [Levvvel](https://levvvel.com/statistics/indie-gaming/).\n- Retención en móviles: [GameAnalytics, resumido por GameDev Reports](https://gamedevreports.substack.com/p/gameanalytics-mobile-and-pc-game).\n- Tarifas de anuncios: [Playio](https://blog.playio.co).\n`;
+fs.writeFileSync('docs/negocio/SIMULACION.md',o);console.log(o.slice(0,2300));

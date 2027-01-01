@@ -1,0 +1,11 @@
+// Corre cada escenario sin jugador y con un jugador simple; revisa que nada se rompa y que el mundo se mueva sin desbocarse.
+import fs from 'node:fs';const lee=f=>fs.readFileSync('src/'+f,'utf8');const T=+process.argv[2]||300;
+const X=new Function('localStorage',lee('base.js').replace(/__\w+__/g,'x')+lee('textos-ui.js')+lee('epocas.js')+lee('dilemas.js')+lee('mapa.js')+lee('dibujo.js')+lee('mundo-datos.js')+lee('mundo.js')+';return {Mundo,ESCENARIOS,DILEMAS,nomN,NP}')({getItem(){},setItem(){}});
+const {Mundo:M,ESCENARIOS,DILEMAS,nomN,NP}=X;let err=0;const mal=(...a)=>{err++;console.log('MAL',...a)};
+for(const E of ESCENARIOS){const w=M.nuevo(E.id,77);const v0=w.nac.filter(n=>n.viva).length;if(w.nac.some(n=>/undefined/.test(n.n)))mal('nombre',E.id);const fu=E.fu.split(' ').map(k=>w.nac.find(n=>n.id===k));fu.forEach((f,i)=>{if(!f||!f.np)mal('potencia vacía',E.id,E.fu.split(' ')[i])});for(const d of E.nac){const n=w.nac.find(n=>n.id===d.split(':')[0]);if(!n.np)mal('nación vacía',E.id,n.id)}
+  w.yo=w.nac.findIndex(n=>n.id===(E.id==='e2026'?'COL':E.fu.split(' ')[0]));const g0=M.renta(w.yo),t0=Date.now();const ev={};
+  for(let t=0;t<T;t++){M.paso();for(const p of w.pend.splice(0)){ev[p.k]=(ev[p.k]||0)+1;if(p.k==='batalla')M.chocar(p.m);else if(p.k==='dilema'){const D=DILEMAS.find(d=>d[0]===p.id),o=D[5][t%D[5].length];M.efecto(o[1]);if(o[2])w.nac[w.yo].marcas[o[2]]=w.tic}else if(p.k==='paz')M.paz(w.yo,p.a);else if(p.k==='caida'){w.yo=w.nac.findIndex(n=>n.viva&&!n.hostil&&n.np>0)}}
+    for(const n of w.nac)if(![n.oro,n.leva,n.saber,n.pol,n.fe].every(Number.isFinite)){mal('número',E.id,t,n.id,n.oro,n.leva,n.saber,n.pol,n.fe);t=T;break}}
+  const ms=(Date.now()-t0)/T;M.contar();const g=w.nac.filter(n=>n.viva&&n.np).sort((a,b)=>b.np-a.np),y=w.nac[w.yo];const pq=JSON.stringify(M.empacar());M.abrir(JSON.parse(pq));
+  console.log(E.id,'año',Math.floor(w.a),'naciones',v0,'→',g.length,'mayor',nomN(g[0]).split('|')[0],Math.round(g[0].np/NP*100)+'%','guerras',Object.keys(w.gue).length,'reloj',Math.round(w.reloj),'polM',Math.round(w.polM),'yo',y.np,'oro',Math.round(y.oro),'renta',g0.neto.toFixed(1),'→',M.renta(w.yo).neto.toFixed(1),'tec',y.tec.join(''),'fin',w.ultSino||'-',JSON.stringify(ev),ms.toFixed(1)+'ms',(pq.length>>10)+'KB')}
+console.log(err?err+' ERRORES':'mundo: bien');process.exit(err?1:0);

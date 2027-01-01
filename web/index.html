@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Polarización · Página oficial</title>
+<meta name="description" content="Dividir te hace fuerte. Hasta que no queda nada que dividir. Un juego de historia, política y estrategia: gratis en la web y para Android, Windows, Mac y Linux, sin conexión.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a10">
+<meta property="og:title" content="Polarización"><meta property="og:type" content="website">
+<meta property="og:description" content="Dividir te hace fuerte. Hasta que no queda nada que dividir.">
+<meta property="og:image" content="compartir.png">
+<link rel="icon" href="icono-32.png"><link rel="apple-touch-icon" href="icono-180.png"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Titulo;src:url(letras/titulo.woff2);font-weight:900;font-display:swap}
+@font-face{font-family:Texto;src:url(letras/texto.woff2);font-weight:400 800;font-display:swap}
+:root{--ink:#0c0a10;--papel:#eef0f2;--a:#ff6b2c;--b:#17b3a3;--ac:#ffd23f;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:var(--papel);font:17px/1.55 Texto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Titulo,'Arial Narrow',sans-serif;font-weight:900;line-height:.98;margin:0;text-wrap:balance;text-transform:uppercase}
+h2{font-size:clamp(36px,6vw,64px)}h3{font-size:26px}p{margin:.6em 0;max-width:62ch}a{color:inherit}
+.b{padding:clamp(48px,7vw,96px) max(5vw,18px)}.d{max-width:1240px;margin:auto}
+nav{position:absolute;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:2px 18px;padding:12px max(5vw,18px);z-index:2;font-weight:700}nav a,nav button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}nav button{margin-left:auto}nav a:hover,nav button:hover{text-decoration:underline}
+header{position:relative;min-height:min(100svh,860px);display:grid;align-items:end;padding:90px max(5vw,18px) 0;overflow:hidden}
+header canvas{position:absolute;inset:0;width:100%;height:100%}
+header .d{position:relative;width:100%;display:grid;gap:18px;padding-bottom:44px}
+h1{font-size:clamp(58px,17.5vw,230px);letter-spacing:-.01em;line-height:.8;text-shadow:0 0 0 #000;-webkit-text-stroke:.05em var(--ink);paint-order:stroke fill;display:flex;flex-wrap:nowrap;margin-left:-.02em}
+h1 span{flex:none}h1 span:first-child{color:var(--a);transform:rotate(-1.6deg) translateY(-.03em)}h1 span:last-child{color:var(--b);transform:rotate(1.4deg) translateY(.05em)}
+.lema{font-size:clamp(19px,2.3vw,26px);font-weight:700;max-width:30ch;margin:0;text-shadow:0 1px 8px var(--ink)}
+.fila{display:flex;flex-wrap:wrap;gap:12px}
+.boton{display:inline-flex;align-items:center;min-height:56px;padding:10px 24px;background:var(--ac);color:var(--ink);font:900 24px/1 Titulo,sans-serif;text-decoration:none;text-transform:uppercase;border:3px solid var(--ink);outline:3px solid var(--ac)}
+.boton:hover{background:#fff;outline-color:#fff}.boton.s{background:var(--ink);color:var(--papel);outline-color:var(--papel)}.boton.s:hover{background:var(--papel);color:var(--ink)}:focus-visible{outline:4px solid #fff!important;outline-offset:3px}
+.papel{background:var(--papel);color:var(--ink);clip-path:polygon(0 0,100% 3vw,100% 100%,0 calc(100% - 3vw));padding-block:clamp(70px,10vw,140px)}
+.foto{width:100%;height:auto;display:block;border:4px solid var(--ink)}
+.papel+.b{padding-top:40px}
+.tres{display:grid;gap:34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:34px}.tres img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border:4px solid var(--papel);display:block;margin-bottom:14px}.papel .tres img{border-color:var(--ink)}
+.na{background:var(--a);color:var(--ink)}.ve{background:var(--b);color:var(--ink)}
+.dos{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.epocas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px;margin:30px 0 0;padding:0;list-style:none}.epocas li{border-top:3px solid var(--ink);padding:14px 0 20px}.epocas b{font:900 40px/1 Titulo,sans-serif;display:block}
+.baja{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:4px;margin-top:30px}.baja div{background:#1b1822;padding:22px}.baja a{display:flex;justify-content:space-between;gap:10px;min-height:48px;align-items:center;border-top:1px solid #ffffff30;font-weight:700;text-decoration:none}.baja a:hover{color:var(--ac)}.baja small{opacity:.8;font-weight:400}
+details{border-top:2px solid currentColor;padding:6px 0}summary{font-weight:800;min-height:48px;display:flex;align-items:center;cursor:pointer}
+footer{padding:40px max(5vw,18px) calc(40px + env(safe-area-inset-bottom,0px));font-size:15px}footer .fila{gap:6px 22px}footer a{min-height:44px;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+@media(max-width:700px){header{min-height:min(100svh,760px)}h1{font-size:18.6vw}.tres img{aspect-ratio:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a href="#juego" data-t="n1">El juego</a><a href="#descargas" data-t="n2">Descargas</a><a href="#preguntas" data-t="n3">Preguntas</a><button id="idioma" type="button" lang="en">English</button></nav>
+<header>
+<canvas id="globo" role="img" aria-label="Un planeta partido en dos mitades, naranja y verde azulada, amarradas con una cuerda"></canvas>
+<div class="d"><h1 aria-label="Polarización"><span>Polari</span><span>zación</span></h1>
+<p class="lema" data-t="lema">Dividir te hace fuerte. Hasta que no queda nada que dividir.</p>
+<div class="fila"><a class="boton" href="jugar.html" data-t="jugar">Jugar gratis ahora</a><a class="boton s" href="#descargas" data-t="bajar">Descargar</a></div></div>
+</header>
+<main>
+<section class="b papel" id="juego"><div class="d">
+<h2 data-t="h1">Gobierna un país que se parte por la mitad</h2>
+<p data-t="p1">Entrambas nació en un vado, entre dos orillas que se necesitaban. Alguien descubrió que gritarle a una orilla contra la otra era más rápido que construir un puente. Desde entonces han pasado diez épocas, y ahora la Silla es tuya.</p>
+<div class="tres">
+<div><img src="fotos/historia.jpg" alt="Una viñeta de la historia: una piedra a la orilla del río" loading="lazy" width="412" height="860"><h3 data-t="m1">La Silla</h3><p data-t="m1d">Una novela gráfica de cien niveles, de la primera aldea al último cielo, con seis finales. Discursos en la plaza, decretos, obras y batallas.</p></div>
+<div><img src="fotos/plaza.jpg" alt="La plaza: cien personas repartidas entre dos lados y una grieta en la mitad" loading="lazy" width="412" height="860"><h3 data-t="m2">La plaza</h3><p data-t="m2d">Cien personas te oyen a la vez y cada una se mueve. El grito gana rápido y abre la grieta. La pregunta tarda, pero la cierra.</p></div>
+<div><img src="fotos/capital.jpg" alt="La Capital: dos orillas con casas, siembras y gente, unidas por un puente" loading="lazy" width="412" height="860"><h3 data-t="m3">La Capital</h3><p data-t="m3d">Una ciudad que crece mientras haces otra cosa. En el computador cabe en una tira delgada, encima de la barra de tareas.</p></div>
+</div></div></section>
+<section class="b"><div class="d">
+<h2 data-t="h2">El Mundo: 914 provincias reales y nueve momentos para empezar</h2>
+<p data-t="p2">Escoge cualquier nación y llévala como quieras: comercio, alianzas, ciencia, guerra o, simplemente, hacer las cosas bien. Si la polarización de adentro se dispara, el país se te parte de verdad. Y el reloj del fin corre para todos.</p>
+<img class="foto" src="fotos/mapa.jpg" alt="El mapa del mundo en 2026, con Colombia escogida y sus vecinos" loading="lazy" width="1200" height="720" style="border-color:var(--papel);margin-top:28px">
+</div></section>
+<section class="b na"><div class="d"><h2 data-t="h3">Historia real, contada con mala cara y buena memoria</h2>
+<ul class="epocas" id="epocas"></ul></div></section>
+<section class="b" id="descargas"><div class="d">
+<h2 data-t="h4">Descárgalo gratis</h2>
+<p data-t="p4">Un solo programa, con el juego entero adentro. No necesita internet, no pide cuenta y la partida se queda en tu equipo.</p>
+<div class="baja" id="baja"></div>
+<p data-t="p5">Windows y Mac pueden avisar que el programa no está firmado: en Windows, «Más información» y «Ejecutar de todas formas»; en Mac, clic derecho y «Abrir».</p>
+</div></section>
+<section class="b ve"><div class="d dos"><div><h2 data-t="h5">Hecho por una persona, con ganas de que lo juegues entero</h2></div>
+<div><p data-t="p6">En la web todo está abierto y no hay anuncios. Si te gustó, puedes invitar al autor a un café; si no, con contárselo a alguien del otro lado ya hiciste bastante.</p>
+<div class="fila"><a class="boton" id="donar" hidden data-t="donar">Donar</a><a class="boton s" href="jugar.html" data-t="jugar">Jugar gratis ahora</a></div></div></div></section>
+<section class="b" id="preguntas"><div class="d"><h2 data-t="h6">Preguntas</h2><div id="faq" style="margin-top:24px"></div></div></section>
+</main>
+<footer><div class="d"><div class="fila"><a href="privacidad.html" data-t="priv">Privacidad</a><a href="jugar.html" data-t="jugar">Jugar gratis ahora</a></div><p>© 2026 OneZero · Infinite Tree. <span data-t="pie">Entrambas es un país inventado. Las naciones del mapa son reales; lo que les pase en tu partida, no. Mapa: Natural Earth, de dominio público.</span></p></div></footer>
+<script>/*DATOS*/</script>
+<script src="portada.js"></script>
+</body>
+</html>

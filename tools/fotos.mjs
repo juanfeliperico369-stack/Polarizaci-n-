@@ -1,0 +1,9 @@
+// Fotos del juego para la página y las tiendas (nada dibujado aparte: es el juego). Necesita Playwright y dist/web.
+import {createRequire} from 'node:module';import fs from 'node:fs';import path from 'node:path';let pw;try{pw=createRequire(import.meta.url)('playwright')}catch(e){pw=createRequire('/')('playwright')}
+const b=await pw.chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']}),L=process.argv[2]||'es',dir=process.argv[3]||'web/fotos';fs.mkdirSync(dir,{recursive:true});
+const toma=async(n,w,h,js,ms)=>{const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:w>600?1.5:2});await p.goto('file://'+path.resolve('dist/web/index.html'));await p.evaluate(([i,js])=>{ponerIdioma(i);G.vistoA={plaza:1,batalla:1,obra:1,decreto:1,mundo:1,ciudad:1};G.visto1=1;G.vistoA.trazo=G.vistoA.palabra=1;G.aj.luz='alta';Luz.otra();irInicio();(0,eval)(js)},[L,js]);await p.waitForTimeout(ms);await p.screenshot({path:`${dir}/${n}.jpg`,type:'jpeg',quality:80});await p.close()};
+const W=[1200,720],M=[412,860];
+await Promise.all([toma('mapa',...W,'Mundo.nuevo("e2026",7);Mundo.w.yo=Mundo.w.nac.findIndex(n=>n.id==="COL");entrarMundo()',2200),
+ toma('mapa-1914',...W,'Mundo.nuevo("e1914",7);Mundo.w.yo=Mundo.w.nac.findIndex(n=>n.id==="FRA");entrarMundo()',2200),
+ toma('plaza',...M,'partida(1)',5500),toma('batalla',...M,'{const J=jugarBatalla(pantalla("juego",T("batalla")),{...opcBatalla("B",45,9),ep:4,s:9,clima:"claro"},()=>{}),j=J.juego();for(let i=0;i<9;i++){j.en=[12,12];j.poner(0,i%4,i%3);j.u.at(-1).x=60+i*18;j.poner(1,(i*3)%4,(i+1)%3);j.u.at(-1).x=j.L-60-i*18}for(let i=0;i<80;i++)j.paso(.05);j.en=[12,12];j.humo(0,j.L*.7,0);G.aj.ritmo=.1}',3500),toma('capital',...M,'G.ciudad=ciudadNueva(3);G.ciudad.ed=[[5,3,3,2,2],[4,3,3,2,1]];G.ciudad.p=3;irCapital()',4000),toma('decretos',...M,'partida(3)',1200),toma('historia',...M,'jugarNivel(3)',4500),toma('inicio',...M,'0',1600)]);
+await b.close();
