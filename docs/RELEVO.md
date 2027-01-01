@@ -1,6 +1,6 @@
 # Relevo · Polarización
 
-> **Esta sección es la IA central del proyecto** (el autor, 30‑dic‑2026). Lo último: `docs/REPORTE-COMPLETO.md`. La entrega anterior: `entrega/ENTREGA-1.4.0.md`.
+> **Entrega de cierre (1‑ene‑2027):** `entrega/ENTREGA-2.0.0.md`. Esta sección de apoyo paró y cerró por decisión del autor; sigue la IA central del proyecto. Ahí está qué se hizo, cómo verificarlo y qué falta.
 
 ## Prompt para la IA que sigue
 *Copia desde aquí.*
